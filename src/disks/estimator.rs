@@ -5,10 +5,10 @@ use gtk::subclass::prelude::*;
 
 const MAX_SAMPLES: usize = 50;
 
-#[derive(Debug, Default, Clone, Copy)]
+#[derive(Debug)]
 pub struct Sample {
-    pub time_usec: u64,
-    pub value: u64,
+    pub time: std::time::Instant,
+    pub bytes: u64,
 }
 
 mod imp {
@@ -56,22 +56,23 @@ mod imp {
 
     impl GduEstimator {
         pub fn add_sample(&self, completed_bytes: u64) {
-            if completed_bytes >= self.completed_bytes.get() {
+            self.add_sample_at(completed_bytes, std::time::Instant::now());
+        }
+
+        pub(super) fn add_sample_at(&self, completed_bytes: u64, time: std::time::Instant) {
+            if completed_bytes < self.completed_bytes.get() {
                 return;
             }
             self.completed_bytes.set(completed_bytes);
             let mut samples = self.samples.borrow_mut();
             if samples.len() == MAX_SAMPLES {
-                samples.rotate_left(1);
-                samples.pop();
+                samples.remove(0);
             }
             samples.push(Sample {
-                time_usec: std::time::SystemTime::now()
-                    .duration_since(std::time::UNIX_EPOCH)
-                    .expect("`now()` should be after `UNIX_EPOCH`")
-                    .as_secs(),
-                value: completed_bytes,
+                time,
+                bytes: completed_bytes,
             });
+            drop(samples);
             self.update();
         }
 
@@ -79,8 +80,7 @@ mod imp {
             let (num_speeds, sum_of_speeds) = self.samples.borrow().iter().tuple_windows().fold(
                 (0, 0.0),
                 |(num_speeds, sum_of_speeds), (a, b)| {
-                    let speed = (b.value - a.value) as f64
-                        / ((b.time_usec - a.time_usec) as f64 / glib::ffi::G_USEC_PER_SEC as f64);
+                    let speed = (b.bytes - a.bytes) as f64 / ((b.time - a.time).as_secs_f64());
                     (num_speeds + 1, sum_of_speeds + speed)
                 },
             );
@@ -120,5 +120,104 @@ impl Estimator {
 impl Estimator {
     pub fn add_sample(&self, completed_bytes: u64) {
         self.imp().add_sample(completed_bytes);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn add_sample(estimator: &Estimator, bytes: u64, time: std::time::Instant) {
+        estimator.imp().add_sample_at(bytes, time);
+    }
+
+    #[test]
+    fn estimates_remaining_time_from_microsecond_samples() {
+        let estimator = Estimator::new(300);
+        let base_time = std::time::Instant::now();
+
+        add_sample(&estimator, 0, base_time);
+        add_sample(
+            &estimator,
+            100,
+            base_time + std::time::Duration::from_secs(1),
+        );
+
+        assert_eq!(estimator.completed_bytes(), 100);
+        assert_eq!(estimator.bytes_per_sec(), 100);
+        assert_eq!(
+            estimator.usec_remaining(),
+            2 * glib::ffi::G_USEC_PER_SEC as u64
+        );
+    }
+
+    #[test]
+    fn ignores_samples_with_decreasing_completed_bytes() {
+        let estimator = Estimator::new(300);
+        let base_time = std::time::Instant::now();
+
+        add_sample(&estimator, 0, base_time);
+        add_sample(
+            &estimator,
+            100,
+            base_time + std::time::Duration::from_secs(1),
+        );
+        add_sample(
+            &estimator,
+            50,
+            base_time + std::time::Duration::from_secs(2),
+        );
+
+        assert_eq!(estimator.completed_bytes(), 100);
+        assert_eq!(estimator.bytes_per_sec(), 100);
+        assert_eq!(
+            estimator.usec_remaining(),
+            2 * glib::ffi::G_USEC_PER_SEC as u64
+        );
+    }
+
+    #[test]
+    fn averages_speed_across_sample_pairs() {
+        let estimator = Estimator::new(600);
+        let base_time = std::time::Instant::now();
+
+        add_sample(&estimator, 0, base_time);
+        add_sample(
+            &estimator,
+            100,
+            base_time + std::time::Duration::from_secs(1),
+        );
+        add_sample(
+            &estimator,
+            300,
+            base_time + std::time::Duration::from_secs(2),
+        );
+
+        assert_eq!(estimator.completed_bytes(), 300);
+        assert_eq!(estimator.bytes_per_sec(), 150);
+        assert_eq!(
+            estimator.usec_remaining(),
+            2 * glib::ffi::G_USEC_PER_SEC as u64
+        );
+    }
+
+    #[test]
+    fn keeps_only_max_samples_when_estimating_speed() {
+        let estimator = Estimator::new(5001);
+        let base_time = std::time::Instant::now();
+
+        add_sample(&estimator, 0, base_time);
+        for i in 1..=MAX_SAMPLES {
+            let bytes = if i == 1 { 1 } else { 1 + (i as u64 - 1) * 100 };
+            add_sample(
+                &estimator,
+                bytes,
+                base_time + std::time::Duration::from_secs(i as u64),
+            );
+        }
+
+        assert_eq!(estimator.completed_bytes(), 4901);
+        assert_eq!(estimator.bytes_per_sec(), 100);
+        assert_eq!(estimator.usec_remaining(), glib::ffi::G_USEC_PER_SEC as u64);
     }
 }

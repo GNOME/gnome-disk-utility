@@ -64,15 +64,19 @@ mod imp {
                 return;
             }
             self.completed_bytes.set(completed_bytes);
-            let mut samples = self.samples.borrow_mut();
-            if samples.len() == MAX_SAMPLES {
-                samples.remove(0);
+
+            {
+                let mut samples = self.samples.borrow_mut();
+                if samples.len() == MAX_SAMPLES {
+                    samples.remove(0);
+                }
+                samples.push(Sample {
+                    time,
+                    bytes: completed_bytes,
+                });
             }
-            samples.push(Sample {
-                time,
-                bytes: completed_bytes,
-            });
-            drop(samples);
+
+            self.update();
             self.update();
         }
 
@@ -208,7 +212,7 @@ mod tests {
 
         add_sample(&estimator, 0, base_time);
         for i in 1..=MAX_SAMPLES {
-            let bytes = if i == 1 { 1 } else { 1 + (i as u64 - 1) * 100 };
+            let bytes = 1 + (i as u64 - 1) * 100;
             add_sample(
                 &estimator,
                 bytes,

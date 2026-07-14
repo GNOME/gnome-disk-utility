@@ -77,7 +77,6 @@ mod imp {
             }
 
             self.update();
-            self.update();
         }
 
         fn update(&self) {

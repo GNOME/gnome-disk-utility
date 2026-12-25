@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: gnome-disk-utility\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-disk-utility/"
 "issues\n"
-"POT-Creation-Date: 2024-04-05 15:00+0000\n"
+"POT-Creation-Date: 2024-09-03 00:20+0000\n"
 "PO-Revision-Date: 2024-04-29 21:28+0200\n"
 "Last-Translator: Matej Mrenica <matejm98mthw@gmail.com>\n"
 "Language-Team: Slovak <->\n"
@@ -23,21 +23,21 @@ msgstr ""
 "X-Generator: Gtranslator 46.1\n"
 
 # window title, program name
-#: data/gnome-disk-image-mounter.desktop.in:3 src/disk-image-mounter/main.c:54
+#: data/gnome-disk-image-mounter.desktop.in:2 src/disk-image-mounter/main.c:54
 msgid "Disk Image Mounter"
 msgstr "Nástroj na pripojenie obrazu disku"
 
 # desktop file comment
-#: data/gnome-disk-image-mounter.desktop.in:4
+#: data/gnome-disk-image-mounter.desktop.in:3
 msgid "Mount Disk Images"
 msgstr "Pripája obrazy diskov"
 
 # window title, program name
-#: data/gnome-disk-image-writer.desktop.in:3
+#: data/gnome-disk-image-writer.desktop.in:2
 msgid "Disk Image Writer"
 msgstr "Nástroj na zápis obrazu disku"
 
-#: data/gnome-disk-image-writer.desktop.in:4
+#: data/gnome-disk-image-writer.desktop.in:3
 msgid "Write Disk Images to Devices"
 msgstr "Zapisuje obrazy diskov na zariadenia"
 
@@ -77,7 +77,7 @@ msgstr ""
 
 # dektop entry name
 #: data/org.gnome.DiskUtility.appdata.xml.in:7
-#: data/org.gnome.DiskUtility.desktop.in:3 src/disks/gduwindow.c:1107
+#: data/org.gnome.DiskUtility.desktop.in:2 src/disks/gduwindow.c:1107
 #: src/disks/ui/about-dialog.ui:10 src/disks/ui/disks.ui:28
 msgid "Disks"
 msgstr "Disky"
@@ -116,22 +116,22 @@ msgstr "Správa pamäťových zariadení"
 
 #. developer_name tag deprecated with Appstream 1.0
 #: data/org.gnome.DiskUtility.appdata.xml.in:44
+#: data/org.gnome.DiskUtility.appdata.xml.in:46
 msgid "The GNOME Project"
 msgstr "Projekt GNOME"
 
 # desktrop entry comment
-#: data/org.gnome.DiskUtility.desktop.in:4
+#: data/org.gnome.DiskUtility.desktop.in:3
 msgid "Manage Drives and Media"
 msgstr "Spravuje disky a nosiče"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.DiskUtility.desktop.in:6
-msgid ""
-"disk;drive;volume;harddisk;hdd;disc;cdrom;dvd;partition;iso;image;backup;"
-"restore;benchmark;raid;luks;encryption;S.M.A.R.T.;smart;"
+#: data/org.gnome.DiskUtility.desktop.in:5
+msgid "disk;drive;volume;harddisk;hdd;disc;cdrom;dvd;partition;iso;image;backup;restore;benchmark;raid;luks;encryption;S.M.A.R.T.;smart;"
 msgstr ""
-"disk;jednotka;zväzok;pevný disk;hdd;disk;cdrom;dvd;oddiel;iso;obraz;záloha;"
-"obnovenie;skúška výkonu;raid;luks;šifrovanie;S.M.A.R.T.;smart;"
+"disk;jednotka;zväzok;pevný "
+"disk;hdd;disk;cdrom;dvd;oddiel;iso;obraz;záloha;obnovenie;skúška "
+"výkonu;raid;luks;šifrovanie;S.M.A.R.T.;smart;"
 
 #: src/disk-image-mounter/main.c:52
 msgid "An error occurred"
@@ -309,7 +309,7 @@ msgstr "Čas potrebný na roztočenie disku"
 #.
 #: src/disks/gduatasmartdialog.c:170
 msgid "Start/Stop Count"
-msgstr "Počet zastavení/roztočení"
+msgstr "Počet roztočení/zastavení"
 
 #: src/disks/gduatasmartdialog.c:171
 msgid "Number of spindle start/stop cycles"
@@ -320,7 +320,7 @@ msgstr "Počet cyklov roztočenia a zastavenia hriadeľa"
 #.
 #: src/disks/gduatasmartdialog.c:178
 msgid "Reallocated Sector Count"
-msgstr "Počet sektorov so zmenenou rezerváciou"
+msgstr "Počet premapovaných sektorov"
 
 #: src/disks/gduatasmartdialog.c:179
 msgid ""
@@ -534,7 +534,7 @@ msgstr ""
 #.
 #: src/disks/gduatasmartdialog.c:328
 msgid "Current Pending Sector Count"
-msgstr "Aktuálny počet čakajúcich sektorov"
+msgstr "Počet sektorov čakajúcich na premapovanie"
 
 #: src/disks/gduatasmartdialog.c:329
 msgid ""
@@ -828,7 +828,7 @@ msgstr "Počet neopraviteľných chýb ECC"
 #.
 #: src/disks/gduatasmartdialog.c:553
 msgid "Good Block Rate"
-msgstr "Počet dobrých blokov"
+msgstr "Podiel dobrých blokov"
 
 #: src/disks/gduatasmartdialog.c:554
 msgid ""
@@ -1791,8 +1791,8 @@ msgstr ""
 "trvať veľmi dlhú dobu. Taktiež nemusí na niektorých zariadeniach správne "
 "fungovať. V najhoršom prípade môže byť vaša jednotka považovaná za "
 "nepoužiteľnú, alebo váš systém môže prestať pracovať, poprípade môže byť "
-"zablokovaný. Pred pokračovaním si prečítajte článok o <a href='https://ata."
-"wiki.kernel.org/index.php/ATA_Secure_Erase'>Bezpečnom zmazaní ATA</a> a "
+"zablokovaný. Pred pokračovaním si prečítajte článok o <a href='https://"
+"ata.wiki.kernel.org/index.php/ATA_Secure_Erase'>Bezpečnom zmazaní ATA</a> a "
 "oboznámte sa s možnými rizikami"
 
 #. Translators: Used to convey that something takes at least
@@ -3206,7 +3206,7 @@ msgstr "Vysunie tento disk"
 # tooltip
 #: src/disks/ui/disks.ui:151
 msgid "Detach this loop device"
-msgstr "Vykoná vyňatie tohto zariadenie slučky"
+msgstr "Vykoná vyňatie tohto zariadenia slučky"
 
 #: src/disks/ui/disks.ui:174
 msgid "No Device Selected"
@@ -3260,7 +3260,7 @@ msgstr "Automatické vymazanie"
 # tooltip
 #: src/disks/ui/disks.ui:560
 msgid "Detach loop device after unmount action"
-msgstr "Vykoná vyňatie zariadenie slučky po odpojení"
+msgstr "Vykoná vyňatie zariadenia slučky po odpojení"
 
 # GtkLabel label
 #. The filename or URI of the file that is used as backing store for the loop device.
@@ -3534,12 +3534,12 @@ msgstr "Adresár, do ktorého sa pripojí zariadenie"
 # GtkEntry tooltip_markup
 #: src/disks/ui/edit-fstab-dialog.ui:176 src/disks/ui/edit-fstab-dialog.ui:177
 msgid "The filesystem type to use"
-msgstr "Súborový systém, ktorý sa použije"
+msgstr "Typ súborového systému, ktorý sa použije"
 
 # GtkLabel label
 #: src/disks/ui/edit-fstab-dialog.ui:199
 msgid "Display _Name"
-msgstr "Zobraziť _názov"
+msgstr "Zobrazovaný _názov"
 
 # GtkEntry tooltip_text
 #: src/disks/ui/edit-fstab-dialog.ui:218

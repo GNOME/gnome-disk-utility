@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-disk-utility\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-disk-utility/issues\n"
-"POT-Creation-Date: 2025-08-21 10:04+0000\n"
-"PO-Revision-Date: 2025-08-25 13:47+0200\n"
+"POT-Creation-Date: 2026-08-12 14:42+0000\n"
+"PO-Revision-Date: 2026-08-27 19:46+0200\n"
 "Last-Translator: Dušan Kazik <prescott66@gmail.com>\n"
 "Language-Team: Slovak <->\n"
 "Language: sk\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.9\n"
 
 # window title, program name
 #: data/gnome-disk-image-mounter.desktop.in:2
@@ -44,24 +44,32 @@ msgstr ""
 "Dokumenty."
 
 #: data/org.gnome.Disks.gschema.xml:13
+msgid "Initial state of the window"
+msgstr "Počiatočný stav okna"
+
+#: data/org.gnome.Disks.gschema.xml:14
+msgid "A tuple containing the initial width, height and maximize state of the app window."
+msgstr "N-tica obsahujúca počiatočnú šírku, výšku a stav maximalizácie okna aplikácie."
+
+#: data/org.gnome.Disks.gschema.xml:20
 msgid "The number of samples the benchmark will include for the read/write test."
 msgstr "Počet vzoriek, ktoré budú zahrnuté pri skúške výkonu čítania/zápisu."
 
-#: data/org.gnome.Disks.gschema.xml:17
+#: data/org.gnome.Disks.gschema.xml:24
 msgid "The number of MiB (1048576 bytes) to read/write for each sample."
 msgstr "Počet MiB (1048576 bajtov) na čítanie/zápis pre každú vzorku."
 
-#: data/org.gnome.Disks.gschema.xml:21
+#: data/org.gnome.Disks.gschema.xml:28
 msgid "To enable or disable the write test."
 msgstr "Na povolenie alebo zakázanie skúšky zápisu."
 
-#: data/org.gnome.Disks.gschema.xml:25
+#: data/org.gnome.Disks.gschema.xml:32
 msgid "The number of samples the benchmark will do for the access time test."
 msgstr "Počet vzoriek, ktoré vykoná skúška výkonu počas testu prístupovej doby."
 
 # dektop entry name
-#: data/org.gnome.DiskUtility.desktop.in:2 data/org.gnome.DiskUtility.metainfo.xml.in:7 src/disks/gdu-application.c:298
-#: src/disks/ui/gdu-window.ui:24 src/notify/gdusdmonitor.c:300
+#: data/org.gnome.DiskUtility.desktop.in:2 data/org.gnome.DiskUtility.metainfo.xml.in:7 src/disks/gdu-application.c:307
+#: src/notify/gdusdmonitor.c:241 src/resources/ui/gdu-window.blp:21
 msgid "Disks"
 msgstr "Disky"
 
@@ -81,29 +89,30 @@ msgstr ""
 msgid "Disk management utility for GNOME"
 msgstr "Nástroj na správu diskov pre prostredie GNOME"
 
-#: data/org.gnome.DiskUtility.metainfo.xml.in:10
+#: data/org.gnome.DiskUtility.metainfo.xml.in:11
 msgid "Disks provides an easy way to inspect, format, partition, and configure disks and block devices."
 msgstr "Aplikácia Disky poskytuje jednoduchý spôsob ako kontrolovať, formátovať, deliť a konfigurovať disky a blokové zariadenia."
 
-#: data/org.gnome.DiskUtility.metainfo.xml.in:14
+#: data/org.gnome.DiskUtility.metainfo.xml.in:15
 msgid "Using Disks, you can view SMART data, manage devices, benchmark physical disks, and image USB sticks."
 msgstr ""
 "Vďaka aplikácii Disky môžete prezerať údaje SMART, spravovať zariadenia, odskúšať výkon fyzických diskov a vytvárať obrazy USB kľúčov."
 
-#: data/org.gnome.DiskUtility.metainfo.xml.in:22
+#: data/org.gnome.DiskUtility.metainfo.xml.in:24
 msgid "Partition and format disks"
 msgstr "Rozdelenie a formátovanie diskov"
 
-#: data/org.gnome.DiskUtility.metainfo.xml.in:26
-msgid "Inspect drive speed and health status"
-msgstr "Kontrola rýchlosti a stavu disku"
+#: data/org.gnome.DiskUtility.metainfo.xml.in:28
+#| msgid "Inspect drive speed and health status"
+msgid "Inspect drive speed and access time"
+msgstr "Kontrola rýchlosti jednotky a času prístupu"
 
-#: data/org.gnome.DiskUtility.metainfo.xml.in:30
+#: data/org.gnome.DiskUtility.metainfo.xml.in:32
 msgid "Manage your storage devices"
 msgstr "Správa pamäťových zariadení"
 
 #. developer_name tag deprecated with Appstream 1.0
-#: data/org.gnome.DiskUtility.metainfo.xml.in:44 src/disks/gdu-application.c:300
+#: data/org.gnome.DiskUtility.metainfo.xml.in:47 data/org.gnome.DiskUtility.metainfo.xml.in:50 src/disks/gdu-application.c:308
 msgid "The GNOME Project"
 msgstr "Projekt GNOME"
 
@@ -112,110 +121,61 @@ msgstr "Projekt GNOME"
 msgid "GNOME Disk Image Mounter"
 msgstr "Nástroj na pripojenie obrazu disku prostredia GNOME"
 
-#: src/disk-image-mounter/window.rs:113
-msgid "Compressed image files are not mountable"
-msgstr "Komprimované súbory obrazov nie je možné pripojiť"
+#: src/disks/gdu-application.c:98
+msgid "Cancel running operations?"
+msgstr "Zrušiť prebiehajúce operácie?"
 
-#: src/disk-image-mounter/window.rs:121
-msgid "Open the mounted image"
-msgstr "Otvoriť pripojený obraz"
+#: src/disks/gdu-application.c:99
+msgid "Disks is performing one or more operations. Closing the app will cancel them."
+msgstr "Aplikácia Disky vykonáva jednu alebo viacero operácií. Zatvorením aplikácie ich zrušíte."
 
-#: src/disk-image-mounter/window.rs:124
-msgid "Already mounted read-only"
-msgstr "Už pripojený na čítanie"
+#: src/disks/gdu-application.c:100
+msgid "Close"
+msgstr "Zavrieť"
 
-#: src/disk-image-mounter/window.rs:127
-msgid "Already mounted"
-msgstr "Už pripojený"
-
-#: src/disk-image-mounter/window.rs:163 src/disk-image-mounter/window.ui:39
-msgid "Open in Files"
-msgstr "Otvoriť v aplikácii Súbory"
-
-#: src/disk-image-mounter/window.rs:240
-msgid "Failed to mount file"
-msgstr "Zlyhalo pripojenie súboru"
-
-#: src/disk-image-mounter/window.ui:40
-msgid "Mount the image read-only"
-msgstr "Pripojenie obrazu disku iba na čítanie"
-
-# desktop file comment
-#: src/disk-image-mounter/window.ui:60
-msgid "Unmount Disk Image"
-msgstr "Odpojiť obraz disku"
-
-#: src/disk-image-mounter/window.ui:61
-msgid "Unmount the mounted image"
-msgstr "Odpojenie pripojeného obrazu"
-
-#: src/disk-image-mounter/window.ui:75
-msgid "Edit Contents in Files"
-msgstr "Upraviť obsah v aplikácii Súbory"
-
-#: src/disk-image-mounter/window.ui:76
-msgid "Mount the image and allow editing"
-msgstr "Pripojenie obrazu a umožnenie úprav"
-
-#: src/disk-image-mounter/window.ui:95
-msgid "Write to Drive"
-msgstr "Zapísať na jednotku"
-
-#: src/disk-image-mounter/window.ui:96
-msgid "Open in Disks to write the image to a drive"
-msgstr "Otvorenie v aplikácii Disky na zápis obrazu na jednotku"
-
-#: src/disk-image-mounter/window.ui:109
-msgid "Inspect in Disks"
-msgstr "Preskúmať v aplikácii Disky"
-
-#: src/disk-image-mounter/window.ui:110
-msgid "Mount the image and open in Disks"
-msgstr "Pripojenie obrazu a otvorenie v aplikácii Disky"
-
-#: src/disks/gdu-application.c:120
+#: src/disks/gdu-application.c:145
 #, c-format
 msgid "Error opening %s: %s"
 msgstr "Chyba pri otváraní %s: %s"
 
-#: src/disks/gdu-application.c:127
+#: src/disks/gdu-application.c:151
 #, c-format
 msgid "Error looking up block device for %s"
 msgstr "Chyba pri hľadaní blokového zariadenia pre %s"
 
 # cmd desc
-#: src/disks/gdu-application.c:160
+#: src/disks/gdu-application.c:180
 msgid "Select device"
 msgstr "Vyberie zariadenie"
 
 # cmd desc
-#: src/disks/gdu-application.c:161
+#: src/disks/gdu-application.c:181
 msgid "Format selected device"
 msgstr "Naformátuje vybrané zariadenie"
 
 # cmdline desc
-#: src/disks/gdu-application.c:162
+#: src/disks/gdu-application.c:183
 msgid "Show verbose logs, specify up to four times to increase log level"
-msgstr ""
+msgstr "Zobraziť podrobné záznamy, zadaním až štyrikrát zvýšiť úroveň záznamu"
 
-#: src/disks/gdu-application.c:163
+#: src/disks/gdu-application.c:184
 msgid "Ignored, kept for compatibility"
 msgstr "Ignorovaný parameter, ponechaný kvôli kompatibilite"
 
 # cmd desc
-#: src/disks/gdu-application.c:164
+#: src/disks/gdu-application.c:185
 msgid "Restore disk image"
 msgstr "Obnoví obraz disku"
 
-#: src/disks/gdu-application.c:197
+#: src/disks/gdu-application.c:215
 msgid "--format-device must be used together with --block-device\n"
 msgstr "Voľba --format-device musí byť použitá spolu s --block-device\n"
 
-#: src/disks/gdu-application.c:203
+#: src/disks/gdu-application.c:221
 msgid "--format-device must not be used together with --restore-disk-image"
 msgstr "Voľba --format-device nemôže byť použitá spolu s --restore-disk-image"
 
-#: src/disks/gdu-application.c:302
+#: src/disks/gdu-application.c:309
 msgid ""
 "© 2009 The GNOME Project\n"
 "© 2008-2013 Red Hat, Inc.\n"
@@ -225,33 +185,21 @@ msgstr ""
 "© 2008-2013 Red Hat, Inc.\n"
 "© 2008-2013 David Zeuthen"
 
-#: src/disks/gdu-application.c:306
+#: src/disks/gdu-application.c:312
 msgid "translator-credits"
 msgstr ""
 "Peter Mráz <etkinator@gmail.com>\n"
 "Dušan Kazik <prescott66@gmail.com>\n"
 "Pavol Klačanský <pavol@klacansky.com>"
 
-#: src/disks/gdu-application.c:322
-msgid "Stop running jobs?"
-msgstr "Zastaviť spustené úlohy?"
-
-#: src/disks/gdu-application.c:323
-msgid "Closing now stops the running jobs and leads to a corrupt result."
-msgstr "Zatvorením sa zastavia spustené úlohy, čo bude viesť k chybnému výsledku."
-
-#: src/disks/gdu-application.c:324
-msgid "Stop"
-msgstr "Zastaviť"
-
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:144
+#: src/disks/gdu-ata-smart-dialog.c:137
 msgid "Read Error Rate"
 msgstr "Frekvencia chýb pri čítaní"
 
-#: src/disks/gdu-ata-smart-dialog.c:145
+#: src/disks/gdu-ata-smart-dialog.c:138
 msgid ""
 "Frequency of errors while reading raw data from the disk. A non-zero value indicates a problem with either the disk surface or read/"
 "write heads"
@@ -262,44 +210,44 @@ msgstr ""
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:154
+#: src/disks/gdu-ata-smart-dialog.c:145
 msgid "Throughput Performance"
 msgstr "Priepustnosť"
 
-#: src/disks/gdu-ata-smart-dialog.c:155
+#: src/disks/gdu-ata-smart-dialog.c:145
 msgid "Average efficiency of the disk"
 msgstr "Priemerná účinnosť disku"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:162
+#: src/disks/gdu-ata-smart-dialog.c:150
 msgid "Spinup Time"
 msgstr "Čas roztočenia"
 
-#: src/disks/gdu-ata-smart-dialog.c:163
+#: src/disks/gdu-ata-smart-dialog.c:150
 msgid "Time needed to spin up the disk"
 msgstr "Čas potrebný na roztočenie disku"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:170
+#: src/disks/gdu-ata-smart-dialog.c:155
 msgid "Start/Stop Count"
 msgstr "Počet zastavení/roztočení"
 
-#: src/disks/gdu-ata-smart-dialog.c:171
+#: src/disks/gdu-ata-smart-dialog.c:155
 msgid "Number of spindle start/stop cycles"
 msgstr "Počet cyklov roztočenia a zastavenia hriadeľa"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:178
+#: src/disks/gdu-ata-smart-dialog.c:160
 msgid "Reallocated Sector Count"
 msgstr "Počet sektorov so zmenenou rezerváciou"
 
-#: src/disks/gdu-ata-smart-dialog.c:179
+#: src/disks/gdu-ata-smart-dialog.c:161
 msgid ""
 "Count of remapped sectors. When the hard drive finds a read/write/verification error, it marks the sector as “reallocated” and "
 "transfers data to a special reserved area (spare area)"
@@ -310,188 +258,226 @@ msgstr ""
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:188
+#: src/disks/gdu-ata-smart-dialog.c:168
 msgid "Read Channel Margin"
 msgstr "Ohraničenie čítaného kanála"
 
-#: src/disks/gdu-ata-smart-dialog.c:189
+#: src/disks/gdu-ata-smart-dialog.c:168
 msgid "Margin of a channel while reading data."
 msgstr "Ohraničenie kanála počas čítania údajov."
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:196
+#: src/disks/gdu-ata-smart-dialog.c:173
 msgid "Seek Error Rate"
 msgstr "Frekvencia chýb pri presúvaní"
 
-#: src/disks/gdu-ata-smart-dialog.c:197
+#: src/disks/gdu-ata-smart-dialog.c:173
 msgid "Frequency of errors while positioning"
 msgstr "Frekvencia chýb počas umiestňovania hlavičiek"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:204
+#: src/disks/gdu-ata-smart-dialog.c:178
 msgid "Seek Timer Performance"
 msgstr "Trvanie presunu"
 
-#: src/disks/gdu-ata-smart-dialog.c:205
+#: src/disks/gdu-ata-smart-dialog.c:178
 msgid "Average efficiency of operations while positioning"
 msgstr "Priemerná výkonnosť operácií pri umiestňovaní hlavičiek"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:212 src/disks/gdu-ata-smart-dialog.c:537
+#. Translators:
+#. * SMART attribute,
+#. * see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next
+#. * string for a
+#. * longer
+#. * explanation.
+#.
+#: src/disks/gdu-ata-smart-dialog.c:183 src/disks/gdu-ata-smart-dialog.c:481
 msgid "Power-On Hours"
 msgstr "Doba zapnutia v hodinách"
 
-#: src/disks/gdu-ata-smart-dialog.c:213 src/disks/gdu-ata-smart-dialog.c:538
+#: src/disks/gdu-ata-smart-dialog.c:183 src/disks/gdu-ata-smart-dialog.c:482
 msgid "Number of hours elapsed in the power-on state"
 msgstr "Počet hodín strávených v zapnutom stave"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:220
+#: src/disks/gdu-ata-smart-dialog.c:188
 msgid "Spinup Retry Count"
 msgstr "Počet opakovaných roztočení"
 
-#: src/disks/gdu-ata-smart-dialog.c:221
+#: src/disks/gdu-ata-smart-dialog.c:188
 msgid "Number of retry attempts to spin up"
 msgstr "Počet opakovaných pokusov o roztočenie"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:228
+#: src/disks/gdu-ata-smart-dialog.c:193
 msgid "Calibration Retry Count"
 msgstr "Počet opakovaných kalibrácií"
 
-#: src/disks/gdu-ata-smart-dialog.c:229
+#: src/disks/gdu-ata-smart-dialog.c:193
 msgid "Number of attempts to calibrate the device"
 msgstr "Počet pokusov o kalibráciu zariadenia"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:236
+#: src/disks/gdu-ata-smart-dialog.c:198
 msgid "Power Cycle Count"
 msgstr "Počet cyklov zapnutia"
 
-#: src/disks/gdu-ata-smart-dialog.c:237
+#: src/disks/gdu-ata-smart-dialog.c:198
 msgid "Number of power-on events"
 msgstr "Počet udalostí zapnutia"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:244
+#: src/disks/gdu-ata-smart-dialog.c:203
 msgid "Soft read error rate"
 msgstr "Frekvencia neopravených chýb"
 
-#: src/disks/gdu-ata-smart-dialog.c:246
+#: src/disks/gdu-ata-smart-dialog.c:205
 msgid "Frequency of errors while reading from the disk"
 msgstr "Frekvencia chýb počas čítania údajov z disku"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:253
+#: src/disks/gdu-ata-smart-dialog.c:210
 msgid "Reported Uncorrectable Errors"
 msgstr "Počet nahlásených neopraviteľných chýb"
 
-#: src/disks/gdu-ata-smart-dialog.c:254
+#: src/disks/gdu-ata-smart-dialog.c:211
 msgid "Number of errors that could not be recovered using hardware ECC"
 msgstr "Počet chýb, ktoré nebolo možné opraviť pomocou hardvérového ECC"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:261
+#: src/disks/gdu-ata-smart-dialog.c:216
 msgid "High Fly Writes"
 msgstr "Vybočenia hláv pri zápisoch"
 
-#: src/disks/gdu-ata-smart-dialog.c:262
+#: src/disks/gdu-ata-smart-dialog.c:217
 msgid "Number of times a recording head is flying outside its normal operating range"
 msgstr "Počet situácií, kedy zapisovacia hlava vyšla von zo svojej operačnej oblasti"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:269
+#: src/disks/gdu-ata-smart-dialog.c:222
 msgid "Airflow Temperature"
 msgstr "Teplota prúdiaceho vzduchu"
 
-#: src/disks/gdu-ata-smart-dialog.c:270
+#: src/disks/gdu-ata-smart-dialog.c:222
 msgid "Airflow temperature of the drive"
 msgstr "Teplota prúdiaceho vzduchu v disku"
 
 #. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:277 src/disks/gdu-ata-smart-dialog.c:447
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for a longer
+#. * explanation.
+#.
+#: src/disks/gdu-ata-smart-dialog.c:227 src/disks/gdu-ata-smart-dialog.c:377
 msgid "G-sense Error Rate"
 msgstr "Frekvencia chýb z nárazov"
 
-#: src/disks/gdu-ata-smart-dialog.c:278
+#: src/disks/gdu-ata-smart-dialog.c:228
 msgid "Frequency of mistakes as a result of impact loads"
 msgstr "Frekvencia chýb ako dôsledok nárazov"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next string for a longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:285 src/disks/gdu-ata-smart-dialog.c:504
+#. Translators: SMART
+#. * attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for a
+#. * longer explanation.
+#.
+#: src/disks/gdu-ata-smart-dialog.c:234 src/disks/gdu-ata-smart-dialog.c:438
 msgid "Power-off Retract Count"
 msgstr "Počet vypnutí odstavením"
 
-#: src/disks/gdu-ata-smart-dialog.c:286
+#: src/disks/gdu-ata-smart-dialog.c:235
 msgid "Number of power-off or emergency retract cycles"
 msgstr "Počet cyklov vypnutia alebo núdzového odstavenia"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next string for a
+#. * longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:293 src/disks/gdu-ata-smart-dialog.c:480
+#. Translators: SMART attribute,
+#. * see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for a longer
+#. * explanation.
+#.
+#: src/disks/gdu-ata-smart-dialog.c:241 src/disks/gdu-ata-smart-dialog.c:411
 msgid "Load/Unload Cycle Count"
 msgstr "Počet cyklov zaparkovania/odparkovania hláv"
 
-#: src/disks/gdu-ata-smart-dialog.c:294
+#: src/disks/gdu-ata-smart-dialog.c:242
 msgid "Number of cycles into landing zone position"
 msgstr "Počet cyklov odstavenia do parkovacej zóny"
 
 # GtkLabel label
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next string for a
+#. * longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:301 src/disks/gdu-ata-smart-dialog.c:520 src/disks/ui/gdu-ata-smart-dialog.ui:80
+#. Translators: SMART
+#. * attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string
+#. * for a longer
+#. * explanation.
+#.
+#: src/disks/gdu-ata-smart-dialog.c:248 src/disks/gdu-ata-smart-dialog.c:457 src/resources/ui/gdu-ata-smart-dialog.ui:80
 msgid "Temperature"
 msgstr "Teplota"
 
-#: src/disks/gdu-ata-smart-dialog.c:302
+#: src/disks/gdu-ata-smart-dialog.c:248
 msgid "Current internal temperature of the drive"
 msgstr "Aktuálna vnútorná teplota disku"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next string for a
+#. * longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:309
+#: src/disks/gdu-ata-smart-dialog.c:254
 msgid "Hardware ECC Recovered"
 msgstr "Chyby opravené hardvérovým ECC"
 
-#: src/disks/gdu-ata-smart-dialog.c:310
+#: src/disks/gdu-ata-smart-dialog.c:254
 msgid "Number of ECC on-the-fly errors"
 msgstr "Počet opravených chýb za behu pomocou ECC"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next string for
+#. * a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:317
+#: src/disks/gdu-ata-smart-dialog.c:260
 msgid "Reallocation Count"
 msgstr "Počet zmien rezervácie"
 
-#: src/disks/gdu-ata-smart-dialog.c:318
+#: src/disks/gdu-ata-smart-dialog.c:261
 msgid ""
 "Number of remapping operations. The raw value of this attribute shows the total number of (successful and unsuccessful) attempts to "
 "transfer data from reallocated sectors to a spare area"
@@ -499,14 +485,15 @@ msgstr ""
 "Počet operácií premapovania. Nespracovaná hodnota tohoto atribútu predstavuje celkový počet (úspešných aj neúspešných) pokusov o "
 "presunutie údajov zo sektorov so zmenenou rezerváciou do náhradnej oblasti"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next string
+#. * for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:328
+#: src/disks/gdu-ata-smart-dialog.c:270
 msgid "Current Pending Sector Count"
 msgstr "Aktuálny počet čakajúcich sektorov"
 
-#: src/disks/gdu-ata-smart-dialog.c:329
+#: src/disks/gdu-ata-smart-dialog.c:271
 msgid ""
 "Number of sectors waiting to be remapped. If the sector waiting to be remapped is subsequently written or read successfully, this "
 "value is decreased and the sector is not remapped. Read errors on the sector will not remap the sector, it will only be remapped on a "
@@ -516,14 +503,15 @@ msgstr ""
 "sa táto hodnota zníži a sektor nebude premapovaný. Chyby pri čítaní sektora jeho premapovanie neovplyvňujú, premapovanie sa vykoná iba "
 "pri chybnom pokuse o zápis"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next string
+#. * for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:340
+#: src/disks/gdu-ata-smart-dialog.c:281
 msgid "Uncorrectable Sector Count"
 msgstr "Počet neopraviteľných sektorov"
 
-#: src/disks/gdu-ata-smart-dialog.c:341
+#: src/disks/gdu-ata-smart-dialog.c:282
 msgid ""
 "The total number of uncorrectable errors when reading/writing a sector. A rise in the value of this attribute indicates defects of the "
 "disk surface and/or problems in the mechanical subsystem"
@@ -531,288 +519,373 @@ msgstr ""
 "Celkový počet neopraviteľných chýb pri čítaní/zápise sektora. Nárast hodnoty tohto atribútu signalizuje chybu na povrchu disku a/alebo "
 "problémy v mechanickej časti"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next
+#. * string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:350
+#: src/disks/gdu-ata-smart-dialog.c:290
 msgid "UDMA CRC Error Rate"
 msgstr "Frekvencia CRC chýb v UDMA"
 
-#: src/disks/gdu-ata-smart-dialog.c:351
+#: src/disks/gdu-ata-smart-dialog.c:291
 msgid "Number of CRC errors during UDMA mode"
 msgstr "Počet chýb CRC v režime UDMA"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next
+#. * string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:358
+#: src/disks/gdu-ata-smart-dialog.c:297
 msgid "Write Error Rate"
 msgstr "Frekvencia chýb pri zápise"
 
-#: src/disks/gdu-ata-smart-dialog.c:359
+#: src/disks/gdu-ata-smart-dialog.c:298
 msgid "Number of errors while writing to disk (or) multi-zone error rate (or) flying-height"
 msgstr "Počet chýb počas zápisu na disk (alebo) frekvencia viaczónových chýb (alebo) vzdialenosti od povrchu"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next
+#. * string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:366
+#: src/disks/gdu-ata-smart-dialog.c:304
 msgid "Soft Read Error Rate"
 msgstr "Frekvencia neopravených chýb"
 
-#: src/disks/gdu-ata-smart-dialog.c:367
+#: src/disks/gdu-ata-smart-dialog.c:305
 msgid "Number of off-track errors"
 msgstr "Počet nesledovaných chýb"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the next
+#. * string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:374
+#: src/disks/gdu-ata-smart-dialog.c:311
 msgid "Data Address Mark Errors"
 msgstr "Chyby údajových adresovacích značiek"
 
-#: src/disks/gdu-ata-smart-dialog.c:375
+#: src/disks/gdu-ata-smart-dialog.c:312
 msgid "Number of Data Address Mark (DAM) errors (or) vendor-specific"
 msgstr "Počet chýb údajových adresovacích značiek (DAM) (alebo) špecifické pre výrobcu"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the
+#. * next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:382
+#: src/disks/gdu-ata-smart-dialog.c:318
 msgid "Run Out Cancel"
 msgstr "Zrušenie vybehnutia"
 
-#: src/disks/gdu-ata-smart-dialog.c:383
+#: src/disks/gdu-ata-smart-dialog.c:318
 msgid "Number of ECC errors"
 msgstr "Počet chýb ECC"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or the
+#. * next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:390
+#: src/disks/gdu-ata-smart-dialog.c:324
 msgid "Soft ECC correction"
 msgstr "Chyby opravené softvérovým ECC"
 
-#: src/disks/gdu-ata-smart-dialog.c:391
+#: src/disks/gdu-ata-smart-dialog.c:325
 msgid "Number of errors corrected by software ECC"
 msgstr "Počet chýb opravených softvérovým ECC"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or
+#. * the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:398
+#: src/disks/gdu-ata-smart-dialog.c:331
 msgid "Thermal Asperity Rate"
 msgstr "Frekvencia prekročení teploty"
 
-#: src/disks/gdu-ata-smart-dialog.c:399
+#: src/disks/gdu-ata-smart-dialog.c:332
 msgid "Number of Thermal Asperity Rate errors"
 msgstr "Počet chýb spôsobených príliš veľkou teplotou"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html or
+#. * the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:406
+#: src/disks/gdu-ata-smart-dialog.c:338
 msgid "Flying Height"
 msgstr "Výška nad povrchom"
 
-#: src/disks/gdu-ata-smart-dialog.c:407
+#: src/disks/gdu-ata-smart-dialog.c:339
 msgid "Height of heads above the disk surface"
 msgstr "Výška hláv nad povrchom disku"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:414
+#: src/disks/gdu-ata-smart-dialog.c:345
 msgid "Spin High Current"
 msgstr "Prúd potrebný na roztočenie disku"
 
-#: src/disks/gdu-ata-smart-dialog.c:415
+#: src/disks/gdu-ata-smart-dialog.c:346
 msgid "Amount of high current used to spin up the drive"
 msgstr "Množstvo napájacieho prúdu potrebného na roztočenie disku"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
 #. * or the next string for a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:422
+#: src/disks/gdu-ata-smart-dialog.c:352
 msgid "Spin Buzz"
 msgstr "Výkyvy točenia"
 
-#: src/disks/gdu-ata-smart-dialog.c:423
+#: src/disks/gdu-ata-smart-dialog.c:353
 msgid "Number of buzz routines to spin up the drive"
 msgstr "Počet vyrovnaní výkyvov točenia disku"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for a longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:430
+#: src/disks/gdu-ata-smart-dialog.c:360
 msgid "Offline Seek Performance"
 msgstr "Výkon presunu hláv"
 
-#: src/disks/gdu-ata-smart-dialog.c:431
+#: src/disks/gdu-ata-smart-dialog.c:361
 msgid "Drive’s seek performance during offline operations"
 msgstr "Výkon presunu hláv pri nedátových operáciách"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for a longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:438
+#: src/disks/gdu-ata-smart-dialog.c:368
 msgid "Disk Shift"
 msgstr "Posun disku"
 
-#: src/disks/gdu-ata-smart-dialog.c:439
+#: src/disks/gdu-ata-smart-dialog.c:369
 msgid "Shift of disk is possible as a result of strong shock loading in the store, as a result of falling (or) temperature"
 msgstr "Posun disku môže nastať silným nárazom pri skladovaní, následkom pádu alebo teploty"
 
-#: src/disks/gdu-ata-smart-dialog.c:448
+#: src/disks/gdu-ata-smart-dialog.c:378
 msgid "Number of errors as a result of impact loads as detected by a shock sensor"
 msgstr "Počet chýb, ktoré nastali dôsledkom silných nárazov zistených senzorom otrasov"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for a longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:455
+#: src/disks/gdu-ata-smart-dialog.c:385
 msgid "Loaded Hours"
 msgstr "Počet hodín prevádzky"
 
-#: src/disks/gdu-ata-smart-dialog.c:456
+#: src/disks/gdu-ata-smart-dialog.c:386
 msgid "Number of hours in general operational state"
 msgstr "Počet hodín v bežnom prevádzkovom stave"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for a longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:463
+#: src/disks/gdu-ata-smart-dialog.c:393
 msgid "Load/Unload Retry Count"
 msgstr "Počet opakovaných záťaží"
 
-#: src/disks/gdu-ata-smart-dialog.c:464
+#: src/disks/gdu-ata-smart-dialog.c:394
 msgid "Loading on drive caused by numerous recurrences of operations, like reading, recording, positioning of heads, etc"
 msgstr "Záťaž disku spôsobená početnými opakovanými operáciami, ako napríklad čítanie, zápis, nastavovanie hláv, atď."
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for a longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:472
+#: src/disks/gdu-ata-smart-dialog.c:402
 msgid "Load Friction"
 msgstr "Záťaž trením"
 
-#: src/disks/gdu-ata-smart-dialog.c:473
+#: src/disks/gdu-ata-smart-dialog.c:403
 msgid "Load on drive caused by friction in mechanical parts of the store"
 msgstr "Záťaž disku spôsobená trením mechanických častí úložiska"
 
-#: src/disks/gdu-ata-smart-dialog.c:481
+#: src/disks/gdu-ata-smart-dialog.c:412
 msgid "Total number of load cycles"
 msgstr "Celkový počet posunov hlavičiek"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART attribute,
+#. * see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for a
+#. * longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:488
+#: src/disks/gdu-ata-smart-dialog.c:420
 msgid "Load-in Time"
 msgstr "Doba prevádzky"
 
-#: src/disks/gdu-ata-smart-dialog.c:489
+#: src/disks/gdu-ata-smart-dialog.c:421
 msgid "General time for loading in a drive"
 msgstr "Celková doba záťaže disku"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART
+#. * attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for a
+#. * longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:496
+#: src/disks/gdu-ata-smart-dialog.c:429
 msgid "Torque Amplification Count"
 msgstr "Počet zvýšení krútiaceho momentu"
 
-#: src/disks/gdu-ata-smart-dialog.c:497
+#: src/disks/gdu-ata-smart-dialog.c:430
 msgid "Quantity efforts of the rotating moment of a drive"
 msgstr "Počet pokusov o vyrovnanie krútiaceho momentu disku"
 
-#: src/disks/gdu-ata-smart-dialog.c:505
+#: src/disks/gdu-ata-smart-dialog.c:439
 msgid "Number of power-off retract events"
 msgstr "Počet zaparkovaní spôsobených stratou energie"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART
+#. * attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string for
+#. * a longer explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:512
+#: src/disks/gdu-ata-smart-dialog.c:447
 msgid "GMR Head Amplitude"
 msgstr "Rozkmit hláv GMR"
 
-#: src/disks/gdu-ata-smart-dialog.c:513
+#: src/disks/gdu-ata-smart-dialog.c:448
 msgid "Amplitude of heads trembling (GMR-head) in running mode"
 msgstr "Rozkmit hláv pri ich chvení počas behu"
 
-#: src/disks/gdu-ata-smart-dialog.c:521
+#: src/disks/gdu-ata-smart-dialog.c:458
 msgid "Temperature of the drive"
 msgstr "Teplota disku"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators: SMART
+#. * attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next string
+#. * for a longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:528
+#: src/disks/gdu-ata-smart-dialog.c:467
 msgid "Endurance Remaining"
 msgstr "Zostávajúca odolnosť"
 
-#: src/disks/gdu-ata-smart-dialog.c:529
+#: src/disks/gdu-ata-smart-dialog.c:468
 msgid "Number of physical erase cycles completed on the drive as a percentage of the maximum physical erase cycles the drive supports"
 msgstr "Percentuálny pomer počtu fyzicky uskutočnených mazacích cyklov k maximálnemu počtu možných mazacích cyklov"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators:
+#. * SMART
+#. * attribute, see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next
+#. * string for a
+#. * longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:545
+#: src/disks/gdu-ata-smart-dialog.c:494
 msgid "Uncorrectable ECC Count"
 msgstr "Počet neopraviteľných chýb ECC"
 
-#: src/disks/gdu-ata-smart-dialog.c:546
+#: src/disks/gdu-ata-smart-dialog.c:495
 msgid "Number of uncorrectable ECC errors"
 msgstr "Počet neopraviteľných chýb ECC"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators:
+#. * SMART
+#. * attribute,
+#. * see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the next
+#. * string for
+#. * a longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:553
+#: src/disks/gdu-ata-smart-dialog.c:509
 msgid "Good Block Rate"
 msgstr "Počet dobrých blokov"
 
-#: src/disks/gdu-ata-smart-dialog.c:554
+#: src/disks/gdu-ata-smart-dialog.c:510
 msgid "Number of available reserved blocks as a percentage of the total number of reserved blocks"
 msgstr "Percentuálny pomer dostupných vyhradených blokov k celkovému počtu vyhradených blokov"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators:
+#. * SMART
+#. * attribute,
+#. * see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the
+#. * next
+#. * string
+#. * for a
+#. * longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:562
+#: src/disks/gdu-ata-smart-dialog.c:528
 msgid "Head Flying Hours"
 msgstr "Počet hodín pohybu hláv"
 
-#: src/disks/gdu-ata-smart-dialog.c:563
+#: src/disks/gdu-ata-smart-dialog.c:529
 msgid "Time while head is positioning"
 msgstr "Čas strávený umiestňovaním hláv"
 
-#. Translators: SMART attribute, see http://smartmontools.sourceforge.net/doc.html
-#. * or the next string for a longer explanation.
+#. Translators:
+#. * SMART
+#. * attribute,
+#. * see
+#. * http://smartmontools.sourceforge.net/doc.html
+#. * or the
+#. * next
+#. * string
+#. * for a
+#. * longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:570
+#: src/disks/gdu-ata-smart-dialog.c:546
 msgid "Read Error Retry Rate"
 msgstr "Frekvencia chýb opakovaného čítania"
 
-#: src/disks/gdu-ata-smart-dialog.c:571
+#: src/disks/gdu-ata-smart-dialog.c:547
 msgid "Number of errors while reading from a disk"
 msgstr "Počet chýb počas čítania z disku"
 
-#. Translators: SMART attribute, see https://en.wikipedia.org/wiki/S.M.A.R.T.#Known_ATA_S.M.A.R.T._attributes
-#. * or the next string for a longer explanation.
+#. Translators:
+#. * SMART
+#. * attribute,
+#. * see
+#. * https://en.wikipedia.org/wiki/S.M.A.R.T.#Known_ATA_S.M.A.R.T._attributes
+#. * or
+#. * the
+#. * next
+#. * string
+#. * for a
+#. * longer
+#. * explanation.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:578
+#: src/disks/gdu-ata-smart-dialog.c:565
 msgid "Total LBAs Written"
 msgstr "Celkový počet zapísaných sektorov LBA"
 
-#: src/disks/gdu-ata-smart-dialog.c:579
+#: src/disks/gdu-ata-smart-dialog.c:566
 msgid "The amount of data written during the lifetime of the disk"
 msgstr "Množstvo údajov zapísaných počas životnosti disku"
 
-#. Translators: SMART attribute, see https://en.wikipedia.org/wiki/S.M.A.R.T.#Known_ATA_S.M.A.R.T._attributes
-#. * or the next string for a longer explanation.
+#. Translators:
+#. * SMART
+#. * attribute,
+#. * see
+#. * https://en.wikipedia.org/wiki/S.M.A.R.T.#Known_ATA_S.M.A.R.T._attributes
+#. * or
+#. * the
+#. * next
+#. * string
+#. * for
+#. * a
+#. * longer
+#. * explanation.
 #.
 #: src/disks/gdu-ata-smart-dialog.c:586
 msgid "Total LBAs Read"
@@ -822,28 +895,28 @@ msgstr "Celkový počet čítaných sektorov LBA"
 msgid "The amount of data read during the lifetime of the disk"
 msgstr "Množstvo prečítaných údajov počas životnosti disku"
 
-#: src/disks/gdu-ata-smart-dialog.c:646
+#: src/disks/gdu-ata-smart-dialog.c:634
 #, c-format
 msgid "No description for attribute %d"
 msgstr "Pre atribút %d neexistuje popis"
 
 #. Translators: Shown in the treeview for a failing attribute
-#: src/disks/gdu-ata-smart-dialog.c:693
+#: src/disks/gdu-ata-smart-dialog.c:674
 msgid "FAILING"
 msgstr "ZLYHANIE"
 
 #. Translators: Shown in the treeview for an attribute that failed in the past
-#: src/disks/gdu-ata-smart-dialog.c:702
+#: src/disks/gdu-ata-smart-dialog.c:681
 msgid "Failed in the past"
 msgstr "Dávnejšie zlyhanie"
 
-#: src/disks/gdu-ata-smart-dialog.c:706
+#: src/disks/gdu-ata-smart-dialog.c:683
 msgid "OK"
 msgstr "OK"
 
-#. Translators: Used in the treeview for the pretty/interpreted value of an attribute
-#. * for a sector-based unit
-#: src/disks/gdu-ata-smart-dialog.c:733
+#. Translators: Used in the treeview for the pretty/interpreted value of an
+#. * attribute for a sector-based unit
+#: src/disks/gdu-ata-smart-dialog.c:707
 #, c-format
 msgid "%d sector"
 msgid_plural "%d sectors"
@@ -858,7 +931,7 @@ msgstr[2] "%d sektory"
 #. * The first %f is the temperature in degrees Celcius and
 #. * the second %f is the temperature in degrees Fahrenheit.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:745 src/disks/gdu-ata-smart-dialog.c:878
+#: src/disks/gdu-ata-smart-dialog.c:717 src/disks/gdu-ata-smart-dialog.c:823
 #, c-format
 msgid "%.0f° C / %.0f° F"
 msgstr "%.0f °C / %.0f °F"
@@ -869,99 +942,107 @@ msgstr "%.0f °C / %.0f °F"
 #. Translators: Shown for normalized values (current, worst, threshold) if the value is
 #. * not applicable, e.g. meaningless. See http://en.wikipedia.org/wiki/N/A
 #.
-#: src/disks/gdu-ata-smart-dialog.c:756 src/disks/gdu-ata-smart-dialog.c:1127
+#: src/disks/gdu-ata-smart-dialog.c:728 src/disks/gdu-ata-smart-dialog.c:1029
 msgid "N/A"
 msgstr "Nedostupné"
 
-#: src/disks/gdu-ata-smart-dialog.c:776
+#: src/disks/gdu-ata-smart-dialog.c:746
 msgctxt "smart-self-test-result"
 msgid "Last self-test completed successfully"
 msgstr "Posledná samokontrola bola úspešne dokončená"
 
-#: src/disks/gdu-ata-smart-dialog.c:780
+#: src/disks/gdu-ata-smart-dialog.c:748
 msgctxt "smart-self-test-result"
 msgid "Last self-test was aborted"
 msgstr "Posledná samokontrola bola zrušená"
 
-#: src/disks/gdu-ata-smart-dialog.c:784
+#: src/disks/gdu-ata-smart-dialog.c:750
 msgctxt "smart-self-test-result"
 msgid "Last self-test was interrupted"
 msgstr "Posledná samokontrola bola prerušená"
 
-#: src/disks/gdu-ata-smart-dialog.c:788
+#: src/disks/gdu-ata-smart-dialog.c:752
 msgctxt "smart-self-test-result"
 msgid "Last self-test did not complete"
 msgstr "Posledná samokontrola nebola dokončená"
 
-#: src/disks/gdu-ata-smart-dialog.c:792
+#: src/disks/gdu-ata-smart-dialog.c:754
 msgctxt "smart-self-test-result"
 msgid "Last self-test failed"
 msgstr "Posledná samokontrola zlyhala"
 
 #. Translators: shown when the last self-test failed and the problem is with the electrical subsystem
-#: src/disks/gdu-ata-smart-dialog.c:797
+#: src/disks/gdu-ata-smart-dialog.c:757
 msgctxt "smart-self-test-result"
 msgid "Last self-test failed (electrical)"
 msgstr "Posledná samokontrola zlyhala (elektronika)"
 
-#. Translators: shown when the last self-test failed and the problem is with the servo subsystem - see http://en.wikipedia.org/wiki/Servomechanism
-#: src/disks/gdu-ata-smart-dialog.c:802
+#. Translators: shown when the last self-test failed and the problem is with the servo subsystem - see
+#. * http://en.wikipedia.org/wiki/Servomechanism
+#: src/disks/gdu-ata-smart-dialog.c:761
 msgctxt "smart-self-test-result"
 msgid "Last self-test failed (servo)"
 msgstr "Posledná samokontrola zlyhala (servomotor)"
 
 #. Translators: shown when the last self-test failed and the problem is with the reading subsystem -
-#: src/disks/gdu-ata-smart-dialog.c:807
+#: src/disks/gdu-ata-smart-dialog.c:764
 msgctxt "smart-self-test-result"
 msgid "Last self-test failed (read)"
 msgstr "Posledná samokontrola zlyhala (čítanie)"
 
-#. Translators: shown when the last self-test failed and the disk is suspected of having handling damage (e.g. physical damage to the hard disk)
-#: src/disks/gdu-ata-smart-dialog.c:812
+#. Translators: shown when the last self-test failed and the disk is suspected of having handling damage (e.g.
+#. * physical damage to the hard disk)
+#: src/disks/gdu-ata-smart-dialog.c:768
 msgctxt "smart-self-test-result"
 msgid "Last self-test failed (handling)"
 msgstr "Posledná samokontrola zlyhala (obsluha)"
 
 #. Translators: shown when a self-test is in progress. The first %d is the percentage of the test remaining.
-#: src/disks/gdu-ata-smart-dialog.c:817
+#: src/disks/gdu-ata-smart-dialog.c:771
 #, c-format
 msgctxt "smart-self-test-result"
 msgid "Self-test in progress — %d%% remaining"
 msgstr "Prebieha samokontrola — zostáva %d%%"
 
 #. Translators: Shown when a self-test is not unknown. The %s is the result-code from the API code.
-#: src/disks/gdu-ata-smart-dialog.c:824
+#: src/disks/gdu-ata-smart-dialog.c:776
 #, c-format
 msgctxt "smart-self-test-result"
 msgid "Unknown (%s)"
 msgstr "Neznámy výsledok (%s)"
 
-#: src/disks/gdu-ata-smart-dialog.c:849
+#: src/disks/gdu-ata-smart-dialog.c:799
 #, c-format
 msgid "%s ago"
 msgstr "Pred %s"
 
-#: src/disks/gdu-ata-smart-dialog.c:912
+#: src/disks/gdu-ata-smart-dialog.c:853
 msgid "SMART is not supported"
 msgstr "Systém SMART nie je podporovaný"
 
-#: src/disks/gdu-ata-smart-dialog.c:920
+#: src/disks/gdu-ata-smart-dialog.c:860
 msgid "SMART is not enabled"
 msgstr "Systém SMART nie je povolený"
 
-#: src/disks/gdu-ata-smart-dialog.c:930
+#: src/disks/gdu-ata-smart-dialog.c:869
 msgid "Self-test in progress"
 msgstr "Prebieha samokontrola"
 
-#: src/disks/gdu-ata-smart-dialog.c:943 src/disks/gdu-ata-smart-dialog.c:952
+#. TODO: once https://bugzilla.gnome.org/show_bug.cgi?id=657194 is resolved, use that instead
+#. * of hard-coding the color
+#.
+#: src/disks/gdu-ata-smart-dialog.c:880 src/disks/gdu-ata-smart-dialog.c:885
 msgid "DISK IS LIKELY TO FAIL SOON"
 msgstr "DISK PRAVDEPODOBNE ČOSKORO ZLYHÁ"
 
-#: src/disks/gdu-ata-smart-dialog.c:975
+#. TODO: once https://bugzilla.gnome.org/show_bug.cgi?id=657194 is resolved, use that instead
+#. * of hard-coding the color
+#.
+#: src/disks/gdu-ata-smart-dialog.c:904
 msgid "SELF-TEST FAILED"
 msgstr "SAMOKONTROLA ZLYHALA"
 
-#: src/disks/gdu-ata-smart-dialog.c:984
+#: src/disks/gdu-ata-smart-dialog.c:911
 #, c-format
 msgid "Disk is OK, one failing attribute is failing"
 msgid_plural "Disk is OK, %d attributes are failing"
@@ -969,7 +1050,7 @@ msgstr[0] "Disk je v poriadku, zlyháva %d príznakov zlyhania"
 msgstr[1] "Disk je v poriadku, zlyháva jeden príznak zlyhania"
 msgstr[2] "Disk je v poriadku, zlyhávajú %d príznaky zlyhania"
 
-#: src/disks/gdu-ata-smart-dialog.c:995
+#: src/disks/gdu-ata-smart-dialog.c:920
 #, c-format
 msgid "Disk is OK, one bad sector"
 msgid_plural "Disk is OK, %d bad sectors"
@@ -977,7 +1058,7 @@ msgstr[0] "Disk je v poriadku, má %d chybných sektorov"
 msgstr[1] "Disk je v poriadku, má jeden chybný sektor"
 msgstr[2] "Disk je v poriadku, má %d chybné sektory"
 
-#: src/disks/gdu-ata-smart-dialog.c:1006
+#: src/disks/gdu-ata-smart-dialog.c:927
 #, c-format
 msgid "Disk is OK, one attribute failed in the past"
 msgid_plural "Disk is OK, %d attributes failed in the past"
@@ -986,7 +1067,7 @@ msgstr[1] "Disk je v poriadku, jeden príznak zlyhal v minulosti"
 msgstr[2] "Disk je v poriadku, %d príznaky zlyhali v minulosti"
 
 #. Otherwise, it's all honky dory
-#: src/disks/gdu-ata-smart-dialog.c:1015
+#: src/disks/gdu-ata-smart-dialog.c:935
 msgid "Disk is OK"
 msgstr "Disk je v poriadku"
 
@@ -994,107 +1075,133 @@ msgstr "Disk je v poriadku"
 #. * The first %s is the status of the drive.
 #. * The second %s is the temperature of the drive.
 #.
-#: src/disks/gdu-ata-smart-dialog.c:1029
+#: src/disks/gdu-ata-smart-dialog.c:947
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
 # príznak
-#: src/disks/gdu-ata-smart-dialog.c:1115
+#: src/disks/gdu-ata-smart-dialog.c:1017
 msgid "Pre-Fail"
 msgstr "Zlyhávajúci"
 
 #  príznak
-#: src/disks/gdu-ata-smart-dialog.c:1117
+#: src/disks/gdu-ata-smart-dialog.c:1019
 msgid "Old-Age"
 msgstr "Starý"
 
 #  príznak
-#: src/disks/gdu-ata-smart-dialog.c:1120
+#: src/disks/gdu-ata-smart-dialog.c:1022
 msgid "Online"
 msgstr "Pripojený"
 
 #  príznak
-#: src/disks/gdu-ata-smart-dialog.c:1122
+#: src/disks/gdu-ata-smart-dialog.c:1024
 msgid "Offline"
 msgstr "Odpojený"
 
 #. Translators: XXX
-#: src/disks/gdu-ata-smart-dialog.c:1231
+#: src/disks/gdu-ata-smart-dialog.c:1112
 msgid "Threshold exceeded"
 msgstr "Prekročený prah"
 
 #. Translators: XXX
-#: src/disks/gdu-ata-smart-dialog.c:1236
+#: src/disks/gdu-ata-smart-dialog.c:1115
 msgid "Threshold not exceeded"
 msgstr "Neprekročený prah"
 
-#: src/disks/gdu-ata-smart-dialog.c:1312
+#: src/disks/gdu-ata-smart-dialog.c:1178
 msgid "Error refreshing SMART data"
 msgstr "Chyba pri obnovovaní údajov SMART"
 
-#: src/disks/gdu-ata-smart-dialog.c:1344
+#: src/disks/gdu-ata-smart-dialog.c:1199
 msgid "Error aborting SMART self-test"
 msgstr "Chyba pri rušení samokontroly SMART"
 
-#: src/disks/gdu-ata-smart-dialog.c:1363
+#: src/disks/gdu-ata-smart-dialog.c:1210
 msgid "Error starting SMART self-test"
 msgstr "Chyba pri spustení samokontroly SMART"
 
-#: src/disks/gdu-ata-smart-dialog.c:1445
+#: src/disks/gdu-ata-smart-dialog.c:1266
 msgid "An error occurred when trying to toggle whether SMART is enabled"
 msgstr "Vyskytla sa chyba pri pokuse o povolenie alebo zakázanie systému SMART"
 
 #. Translators: This string is used as the column title in the treeview for the Attribute ID (0-255)
-#: src/disks/gdu-ata-smart-dialog.c:1564
+#: src/disks/gdu-ata-smart-dialog.c:1361
 msgid "ID"
 msgstr "Identifikátor"
 
 #. Translators: This string is used as the column title in the treeview for the attribute name and description
-#: src/disks/gdu-ata-smart-dialog.c:1576
+#: src/disks/gdu-ata-smart-dialog.c:1370
 msgid "Attribute"
 msgstr "Atribút"
 
 # GtkLabel label
 #. Translators: This string is used as the column title in the treeview for the value
-#: src/disks/gdu-ata-smart-dialog.c:1590
+#: src/disks/gdu-ata-smart-dialog.c:1380
 msgid "Value"
 msgstr "Hodnota"
 
 #. Translators: This string is used as the column title in the treeview for the normalized value
-#: src/disks/gdu-ata-smart-dialog.c:1602
+#: src/disks/gdu-ata-smart-dialog.c:1389
 msgid "Normalized"
 msgstr "Normalizovaná"
 
 #. Translators: This string is used as the column title in the treeview for the threshold value
-#: src/disks/gdu-ata-smart-dialog.c:1614
+#: src/disks/gdu-ata-smart-dialog.c:1398
 msgid "Threshold"
 msgstr "Prah"
 
 #. Translators: This string is used as the column title in the treeview for the worst value
-#: src/disks/gdu-ata-smart-dialog.c:1626
+#: src/disks/gdu-ata-smart-dialog.c:1407
 msgid "Worst"
 msgstr "Najhoršia"
 
 # GtkLabel label
 #. Translators: This string is used as the column title in the treeview for the type
-#: src/disks/gdu-ata-smart-dialog.c:1638 src/disks/ui/gdu-create-filesystem-page.ui:66 src/disks/ui/gdu-create-other-page.ui:8
+#: src/disks/gdu-ata-smart-dialog.c:1416 src/resources/ui/gdu-create-filesystem-page.blp:55 src/resources/ui/gdu-create-other-page.blp:7
 msgid "Type"
 msgstr "Typ"
 
 # GtkLabel label
 #. Translators: This string is used as the column title in the treeview for the update type (Online / Offline)
-#: src/disks/gdu-ata-smart-dialog.c:1650
+#: src/disks/gdu-ata-smart-dialog.c:1425
 msgid "Updates"
 msgstr "Aktualizácie"
 
 # GtkLabel label
 #. Translators: This string is used as the column title in the treeview for the assessment of the attribute
-#: src/disks/gdu-ata-smart-dialog.c:1662
+#: src/disks/gdu-ata-smart-dialog.c:1434
 msgid "Assessment"
 msgstr "Zhodnotenie"
 
-#: src/disks/gdu-benchmark-dialog.c:172
+#: src/disks/gdu-attach-disk-image-dialog.c:44 src/disks/gdu-new-disk-image-dialog.c:74 src/disks/gdu-new-disk-image-dialog.c:106
+msgid "Error attaching disk image"
+msgstr "Chyba pri pričleňovaní obrazu disku"
+
+# window title
+#: src/disks/gdu-attach-disk-image-dialog.c:84
+msgid "Select a Disk Image to Attach"
+msgstr "Výber obrazu disku na pričlenenie"
+
+#: src/disks/gdu-benchmark-dialog.c:406
+#, c-format
+msgid "Read/Write Speed (MB/s)"
+msgstr "Rýchlosť čítania/zápisu (MB/s)"
+
+# GtkLabel label
+#: src/disks/gdu-benchmark-dialog.c:420
+#, c-format
+#| msgid "_Access Time Samples"
+msgid "Access Time (ms)"
+msgstr "Čas prístupu (ms)"
+
+#: src/disks/gdu-benchmark-dialog.c:484
+#, c-format
+msgid "Speed: Location Within Disk (%%) / Access Time: Location Delta (%%)"
+msgstr "Rýchlosť: Umiestnenie na disku (%%) / Čas prístupu: Delta umiestnenia (%%)"
+
+#: src/disks/gdu-benchmark-dialog.c:697
 #, c-format
 msgid "%u sample"
 msgid_plural "%u samples"
@@ -1102,24 +1209,28 @@ msgstr[0] "%u vzoriek"
 msgstr[1] "%u vzorka"
 msgstr[2] "%u vzorky"
 
-#: src/disks/gdu-benchmark-dialog.c:519
+#: src/disks/gdu-benchmark-dialog.c:718
+msgid "An error occurred"
+msgstr "Nastala chyba"
+
+#: src/disks/gdu-benchmark-dialog.c:993
 #, c-format
 msgctxt "benchmarking"
 msgid "Error seeking to offset %lld: %m"
 msgstr "Chyba pri presune na ofset %lld: %m"
 
 # https://bugzilla.gnome.org/show_bug.cgi?id=685031
-#: src/disks/gdu-benchmark-dialog.c:530
+#: src/disks/gdu-benchmark-dialog.c:1001
 #, c-format
 msgctxt "benchmarking"
 msgid "Error reading %lld bytes from offset %lld"
 msgstr "Chyba pri čítaní %lld bajtov z ofsetu %lld"
 
-#: src/disks/gdu-block.c:84 src/disks/gdu-block.c:137 src/disks/ui/gdu-create-partition-page.ui:40
+#: src/disks/gdu-block.c:79 src/disks/gdu-block.c:124 src/resources/ui/gdu-create-partition-page.blp:31
 msgid "Free Space"
 msgstr "Voľné miesto"
 
-#: src/disks/gdu-block.c:97 src/disks/ui/gdu-create-partition-page.ui:65
+#: src/disks/gdu-block.c:87 src/resources/ui/gdu-create-partition-page.blp:47
 msgid "Extended Partition"
 msgstr "Rozšírený oddiel"
 
@@ -1129,120 +1240,120 @@ msgstr "Rozšírený oddiel"
 #. *              The second %s is a short string with the space free (e.g. '43 GB').
 #. *              The %f is the percentage in use (e.g. 62.2).
 #.
-#: src/disks/gdu-block.c:577
+#: src/disks/gdu-block.c:527
 #, c-format
 msgid "%s — %s free (%.1f%% full)"
 msgstr "%s — %s voľných (zaplnených %.1f %%)"
 
-#: src/disks/gdu-block-row.c:142
+#: src/disks/gdu-block-row.c:137
 msgid "Mount"
 msgstr "Pripojiť"
 
-#: src/disks/gdu-block-row.c:144
+#: src/disks/gdu-block-row.c:139
 msgid "Unmount"
 msgstr "Odpojiť"
 
-#: src/disks/gdu-block-row.c:146
+#: src/disks/gdu-block-row.c:141
 msgid "Lock"
 msgstr "Uzamknúť"
 
-#: src/disks/gdu-block-row.c:148
+#: src/disks/gdu-block-row.c:143
 msgid "Unlock"
 msgstr "Odomknúť"
 
-#: src/disks/gdu-block-row.c:363
+#: src/disks/gdu-block-row.c:324
 msgid "Error mounting filesystem"
 msgstr "Chyba pri pripájaní súborového systému"
 
-#: src/disks/gdu-block-row.c:417
+#: src/disks/gdu-block-row.c:362
 msgid "Error deleting partition"
 msgstr "Chyba pri odstraňovaní oddielu"
 
-#: src/disks/gdu-block-row.c:484
+#: src/disks/gdu-block-row.c:415
 msgid "Delete Partition?"
 msgstr "Odstrániť oddiel?"
 
-#: src/disks/gdu-block-row.c:485
+#: src/disks/gdu-block-row.c:416
 msgid "All data on the partition will be lost"
 msgstr "Všetky údaje na oddieli budú stratené"
 
 # button
-#: src/disks/gdu-block-row.c:486
+#: src/disks/gdu-block-row.c:417
 msgid "Delete"
 msgstr "Odstrániť"
 
-#: src/disks/gdu-block-row.c:529
+#: src/disks/gdu-block-row.c:453
 #, c-format
 msgid "The utility “%s” is required to resize a %s partition."
 msgstr "Vyžaduje sa nástroj „%s“ na zmenu veľkosti oddielu %s."
 
-#: src/disks/gdu-block-row.c:533
+#: src/disks/gdu-block-row.c:455
 msgid "Error while resizing filesystem"
 msgstr "Chyba počas zmeny veľkosti súborového systému"
 
-#: src/disks/gdu-block-row.c:567
+#: src/disks/gdu-block-row.c:483
 msgid "Error while checking filesystem"
 msgstr "Chyba počas kontroly súborového systému"
 
 # PK: suborovy system
-#: src/disks/gdu-block-row.c:580
+#: src/disks/gdu-block-row.c:496
 msgid "Filesystem intact"
 msgstr "Súborový systém nie je poškodený"
 
-#: src/disks/gdu-block-row.c:580
+#: src/disks/gdu-block-row.c:497
 msgid "Filesystem damaged"
 msgstr "Súborový systém je poškodený"
 
-#: src/disks/gdu-block-row.c:582
+#: src/disks/gdu-block-row.c:498
 #, c-format
 msgid "Filesystem %s on %s is undamaged."
 msgstr "Súborový systém %s na zväzku %s nie je poškodený."
 
-#: src/disks/gdu-block-row.c:583
+#: src/disks/gdu-block-row.c:499
 #, c-format
 msgid "Filesystem %s on %s needs repairing."
 msgstr "Súborový systém %s na zväzku %s vyžaduje opravu."
 
-#: src/disks/gdu-block-row.c:650
+#: src/disks/gdu-block-row.c:551
 msgid "Confirm Check?"
 msgstr "Potvrdiť kontrolu?"
 
-#: src/disks/gdu-block-row.c:651
+#: src/disks/gdu-block-row.c:552
 msgid "The check may take a long time, especially if the partition contains a lot of data."
 msgstr "Kontrola môže trvať dlhšiu dobu, obzvlášť ak oddiel obsahuje množstvo údajov."
 
-#: src/disks/gdu-block-row.c:652
+#: src/disks/gdu-block-row.c:553
 msgid "Check"
 msgstr "Skontrolovať"
 
-#: src/disks/gdu-block-row.c:683
+#: src/disks/gdu-block-row.c:579
 msgid "Error while repairing filesystem"
 msgstr "Chyba počas opravovania súborového systému"
 
-#: src/disks/gdu-block-row.c:699
+#: src/disks/gdu-block-row.c:593
 msgid "Repair successful"
 msgstr "Oprava prebehla úspešne"
 
-#: src/disks/gdu-block-row.c:699
+#: src/disks/gdu-block-row.c:594
 msgid "Repair failed"
 msgstr "Oprave zlyhala"
 
-#: src/disks/gdu-block-row.c:701
+#: src/disks/gdu-block-row.c:595
 #, c-format
 msgid "Filesystem %s on %s has been repaired."
 msgstr "Súborový systém %s na zväzku %s bol opravený."
 
-#: src/disks/gdu-block-row.c:702
+#: src/disks/gdu-block-row.c:596
 #, c-format
 msgid "Filesystem %s on %s could not be repaired."
 msgstr "Súborový systém %s na zväzku %s nemohol byť opravený."
 
 # GtkMenuItem label
-#: src/disks/gdu-block-row.c:770
+#: src/disks/gdu-block-row.c:649
 msgid "Repair Filesystem?"
 msgstr "Opraviť súborový systém?"
 
-#: src/disks/gdu-block-row.c:771
+#: src/disks/gdu-block-row.c:650
 msgid ""
 "A filesystem repair is not always possible and can cause data loss. Consider backing it up first in order to use forensic recovery "
 "tools that retrieve lost files. The operation may take a long time, especially if the partition contains a lot of data."
@@ -1250,32 +1361,32 @@ msgstr ""
 "Oprava súborového systému nie je vždy možná a môže viesť k strate údajov. Zvážte najskôr vykonanie zálohy, aby ste sa vyhli forenzným "
 "nástrojom na obnovu stratených súborov. Operácia môže trvať dlhšiu dobu, obzvlášť, ak oddiel obsahuje veľké množstvo údajov."
 
-#: src/disks/gdu-block-row.c:775
+#: src/disks/gdu-block-row.c:654
 msgid "Repair"
 msgstr "Opraviť"
 
-#: src/disks/gdu-block-row.c:797
+#: src/disks/gdu-block-row.c:671
 msgid "Error while taking filesystem ownership"
 msgstr "Chyba počas prevzatia vlastníctva súborového systému"
 
-#: src/disks/gdu-block-row.c:885
+#: src/disks/gdu-block-row.c:745
 #, c-format
 msgid "Make your user and group the owner of ”%s”"
 msgstr "Uistite sa, že váš používateľ a skupina sú vlastníkmi „%s“"
 
-#: src/disks/gdu-change-passphrase-dialog.c:104
+#: src/disks/gdu-change-passphrase-dialog.c:99
 msgid "Error updating /etc/crypttab"
 msgstr "Chyba pri aktualizácii /etc/crypttab"
 
-#: src/disks/gdu-change-passphrase-dialog.c:125
+#: src/disks/gdu-change-passphrase-dialog.c:117
 msgid "Error changing passphrase"
 msgstr "Chyba pri zmene hesla"
 
-#: src/disks/gdu-change-passphrase-dialog.c:215 src/disks/gdu-encryption-options-dialog.c:389
+#: src/disks/gdu-change-passphrase-dialog.c:189 src/disks/gdu-encryption-options-dialog.c:347
 msgid "Error retrieving configuration data"
 msgstr "Chyba pri získavaní konfiguračných údajov"
 
-#: src/disks/gdu-change-passphrase-dialog.c:244
+#: src/disks/gdu-change-passphrase-dialog.c:215
 msgid "/etc/crypttab configuration data is malformed"
 msgstr "Konfiguračné údaje /etc/crypttab sú poškodené"
 
@@ -1284,7 +1395,7 @@ msgstr "Konfiguračné údaje /etc/crypttab sú poškodené"
 #. *              from UDisks, first is description, second the name:
 #. *              "Partition 1 of 32 GB Flash Disk — /dev/sdb1".
 #.
-#: src/disks/gdu-create-confirm-page.c:50
+#: src/disks/gdu-create-confirm-page.c:51
 #, c-format
 msgid "%s — %s"
 msgstr "%s — %s"
@@ -1292,7 +1403,7 @@ msgstr "%s — %s"
 #. Translators: Disk usage in the format '3 GB (7%)', unit string comes
 #. * from UDisks.
 #.
-#: src/disks/gdu-create-confirm-page.c:98
+#: src/disks/gdu-create-confirm-page.c:92
 #, c-format
 msgid "%s (%.1f%%)"
 msgstr "%s (%.1f%%)"
@@ -1302,46 +1413,47 @@ msgstr "%s (%.1f%%)"
 #. * there's a read error that's being ignored, see
 #. * CA_PROP_EVENT_DESCRIPTION
 #.
-#: src/disks/gdu-create-disk-image-dialog.c:135
+#: src/disks/gdu-create-disk-image-dialog.c:157
 msgid "Disk image read error"
 msgstr "Chyba pri čítaní obrazu disku"
 
-#: src/disks/gdu-create-disk-image-dialog.c:173
+#: src/disks/gdu-create-disk-image-dialog.c:198
 msgid "Allocating Disk Image"
 msgstr "Rezervuje sa miesto pre obraz disku"
 
-#: src/disks/gdu-create-disk-image-dialog.c:177
+#: src/disks/gdu-create-disk-image-dialog.c:200
 msgid "Retrieving DVD keys"
 msgstr "Získavajú sa DVD kľúče"
 
 #. Translators: Shown when there are read errors and we skip some data.
 #. *              The first %s is the amount of unreadable data (ex. "512 kB").
 #.
-#: src/disks/gdu-create-disk-image-dialog.c:186
+#: src/disks/gdu-create-disk-image-dialog.c:208
 #, c-format
 msgid "%s unreadable (replaced with zeroes)"
 msgstr "Nečitateľných %s (nahradené nulami)"
 
 #. Translators: A descriptive string for the 'complete' sound, see CA_PROP_EVENT_DESCRIPTION
-#: src/disks/gdu-create-disk-image-dialog.c:240 src/disks/restore_disk_image_dialog.rs:378
+#: src/disks/gdu-create-disk-image-dialog.c:252 src/disks/restore_disk_image_dialog.rs:378
 msgid "Disk image copying complete"
 msgstr "Kopírovanie obrazu disku dokončené"
 
-#: src/disks/gdu-create-disk-image-dialog.c:270
+#: src/disks/gdu-create-disk-image-dialog.c:290
 msgid "Error creating disk image"
 msgstr "Chyba pri vytváraní obrazu disku"
 
-#. Translators: Heading in dialog shown if some data was unreadable while creating a disk image
-#: src/disks/gdu-create-disk-image-dialog.c:325
+#. Translators: Heading in dialog shown if some data was unreadable while
+#. creating a disk image
+#: src/disks/gdu-create-disk-image-dialog.c:324
 msgid "Unrecoverable Read Errors"
 msgstr "Neobnoviteľné chyby čítania"
 
-#. Translators: Body in dialog shown if some data was unreadable while creating a disk image.
-#. * The %f is the percentage of unreadable data (ex. 13.0).
-#. * The first %s is the amount of unreadable data (ex. "4.2 MB").
+#. Translators: Body in dialog shown if some data was unreadable while
+#. * creating a disk image. The %f is the percentage of unreadable data
+#. * (ex. 13.0). The first %s is the amount of unreadable data (ex. "4.2 MB").
 #. * The second %s is the name of the device (ex "/dev/").
 #.
-#: src/disks/gdu-create-disk-image-dialog.c:337
+#: src/disks/gdu-create-disk-image-dialog.c:334
 #, c-format
 msgid ""
 "%2.1f%% (%s) of the data on the device “%s” was unreadable and replaced with zeroes in the created disk image file. This typically "
@@ -1350,368 +1462,393 @@ msgstr ""
 "%2.1f %% (%s) údajov bolo nečitateľných na zariadení „%s“. Vo vytvorenom obraze disku boli tieto údaje nahradené nulami. Toto sa "
 "zvyčajne stáva ak je nosič poškriabaný alebo ak je jednotka fyzicky poškodená."
 
-#: src/disks/gdu-create-disk-image-dialog.c:343 src/disks/gdu-format-volume-dialog.c:197 src/disks/ui/gdu-benchmark-dialog.ui:15
-#: src/disks/ui/gdu-benchmark-dialog.ui:22 src/disks/ui/gdu-change-passphrase-dialog.ui:16
-#: src/disks/ui/gdu-create-disk-image-dialog.ui:16 src/disks/ui/gdu-disk-settings-dialog.ui:15
-#: src/disks/ui/gdu-edit-filesystem-dialog.ui:13 src/disks/ui/gdu-edit-partition-dialog.ui:14 src/disks/ui/gdu-format-disk-dialog.ui:14
-#: src/disks/ui/gdu-mount-options-dialog.ui:14 src/disks/ui/gdu-new-disk-image-dialog.ui:16 src/disks/ui/gdu-resize-volume-dialog.ui:13
-#: src/disks/ui/gdu-restore-disk-image-dialog.ui:15 src/disks/ui/gdu-take-ownership-dialog.ui:36 src/disks/ui/gdu-unlock-dialog.ui:13
-#: src/libgdu/gduutils.c:738
+#: src/disks/gdu-create-disk-image-dialog.c:338 src/disks/gdu-format-volume-dialog.c:173 src/libgdu/gduutils.c:623
+#: src/resources/ui/gdu-attach-disk-image-dialog.blp:16 src/resources/ui/gdu-benchmark-dialog.blp:14
+#: src/resources/ui/gdu-benchmark-dialog.blp:21 src/resources/ui/gdu-change-passphrase-dialog.blp:18
+#: src/resources/ui/gdu-create-disk-image-dialog.blp:16 src/resources/ui/gdu-disk-settings-dialog.blp:17
+#: src/resources/ui/gdu-edit-filesystem-dialog.blp:15 src/resources/ui/gdu-edit-partition-dialog.blp:16
+#: src/resources/ui/gdu-format-disk-dialog.blp:16 src/resources/ui/gdu-mount-options-dialog.blp:16
+#: src/resources/ui/gdu-new-disk-image-dialog.blp:16 src/resources/ui/gdu-resize-volume-dialog.blp:15
+#: src/resources/ui/gdu-restore-disk-image-dialog.blp:16 src/resources/ui/gdu-take-ownership-dialog.blp:36
+#: src/resources/ui/gdu-unlock-dialog.blp:15
 msgid "_Cancel"
 msgstr "_Zrušiť"
 
-#: src/disks/gdu-create-disk-image-dialog.c:344
+#: src/disks/gdu-create-disk-image-dialog.c:338
 msgid "_Delete Disk Image File"
 msgstr "O_dstrániť súbor s obrazom disku"
 
-#: src/disks/gdu-create-disk-image-dialog.c:566
+#: src/disks/gdu-create-disk-image-dialog.c:507
 msgid "Error determining size of device: "
 msgstr "Chyba pri určovaní veľkosti zariadenia: "
 
-#: src/disks/gdu-create-disk-image-dialog.c:573
+#: src/disks/gdu-create-disk-image-dialog.c:512
 #, c-format
 msgid "Device is size 0"
 msgstr "Zariadenie má nulovú veľkosť"
 
-#: src/disks/gdu-create-disk-image-dialog.c:606
+#: src/disks/gdu-create-disk-image-dialog.c:538
 msgid "Error allocating space for disk image file: "
 msgstr "Chyba pri rezervovaní miesta pre súbor s obrazom disku: "
 
-#: src/disks/gdu-create-disk-image-dialog.c:765 src/disks/gdu-new-disk-image-dialog.c:158
+#. Translators: Reason why suspend/logout is being inhibited
+#: src/disks/gdu-create-disk-image-dialog.c:668
+#| msgctxt "create-inhibit-message"
+#| msgid "Copying device to disk image"
+msgid "Copying device to disk image"
+msgstr "Kopíruje sa zariadenie do obrazu disku"
+
+#: src/disks/gdu-create-disk-image-dialog.c:691 src/disks/gdu-new-disk-image-dialog.c:140
 msgid "Error opening file for writing"
 msgstr "Chyba pri otváraní súboru na zápis"
 
-#. Translators: Reason why suspend/logout is being inhibited
-#: src/disks/gdu-create-disk-image-dialog.c:778
-msgctxt "create-inhibit-message"
-msgid "Copying device to disk image"
-msgstr "Kopírujú sa údaje na obraz disku"
-
-#. Translators: this is the description of the job
-#: src/disks/gdu-create-disk-image-dialog.c:784
+#: src/disks/gdu-create-disk-image-dialog.c:702
 msgid "Creating Disk Image"
 msgstr "Vytváranie obrazu disku"
 
-#: src/disks/gdu-create-disk-image-dialog.c:869 src/disks/gdu-new-disk-image-dialog.c:299
+#: src/disks/gdu-create-disk-image-dialog.c:778 src/disks/gdu-new-disk-image-dialog.c:266
 msgid "Replace File?"
 msgstr "Nahradiť súbor?"
 
-#: src/disks/gdu-create-disk-image-dialog.c:870 src/disks/gdu-new-disk-image-dialog.c:300
+#: src/disks/gdu-create-disk-image-dialog.c:779 src/disks/gdu-new-disk-image-dialog.c:267
 #, c-format
 msgid "A file named “%s” already exists in %s"
 msgstr "Súbor s názvom „%s“ už v adresári %s existuje"
 
 # button
-#: src/disks/gdu-create-disk-image-dialog.c:871 src/disks/gdu-new-disk-image-dialog.c:301
+#: src/disks/gdu-create-disk-image-dialog.c:781 src/disks/gdu-new-disk-image-dialog.c:269
 msgid "Replace"
 msgstr "Nahradiť"
 
 # dialog title
-#: src/disks/gdu-create-disk-image-dialog.c:923 src/disks/gdu-new-disk-image-dialog.c:256
+#: src/disks/gdu-create-disk-image-dialog.c:828 src/disks/gdu-new-disk-image-dialog.c:229
 msgid "Choose a location to save the disk image."
 msgstr "Výber umiestnenia pre uloženie obrazu disku."
 
-#. Translators: The suggested name for the disk image to create.
-#. *              The first %s is a name for the disk (e.g. 'sdb').
-#. *              The second %s is today's date and time, e.g. "March 2, 1976 6:25AM".
-#.
-#: src/disks/gdu-create-disk-image-dialog.c:965
+#: src/disks/gdu-create-disk-image-dialog.c:864
 #, c-format
 msgid "Disk Image of %s (%s).img"
 msgstr "Obraz disku %s (%s).img"
 
-#: src/disks/gdu-create-filesystem-page.c:234 src/disks/gdu-create-filesystem-page.c:244 src/disks/gdu-create-other-page.c:67
+#: src/disks/gdu-create-filesystem-page.c:202 src/disks/gdu-create-filesystem-page.c:210 src/disks/gdu-create-other-page.c:58
 #, c-format
 msgid "The utility %s is missing."
 msgstr "Chýba nástroj %s."
 
-#: src/disks/gdu-create-other-page.c:181
+#: src/disks/gdu-create-other-page.c:154
 msgid "XFS"
 msgstr "XFS"
 
-#: src/disks/gdu-create-other-page.c:181
+#: src/disks/gdu-create-other-page.c:154
 msgid "Linux Filesystem"
 msgstr "Linuxový súborový systém"
 
 # GtkDialog title
-#: src/disks/gdu-create-other-page.c:182
+#: src/disks/gdu-create-other-page.c:155
 msgid "Linux Swap Partition"
 msgstr "Odkladací oddiel systému Linux"
 
-#: src/disks/gdu-create-other-page.c:183
+#: src/disks/gdu-create-other-page.c:156
 msgid "Btrfs"
 msgstr "Btrfs"
 
-#: src/disks/gdu-create-other-page.c:183
+#: src/disks/gdu-create-other-page.c:156
 msgid "Copy-on-write Linux Filesystem, for snapshots"
 msgstr "Linuxový súborový systém s technikou Copy-on-write, pre snímky"
 
-#: src/disks/gdu-create-other-page.c:184
+#: src/disks/gdu-create-other-page.c:157
 msgid "F2FS"
 msgstr "F2FS"
 
-#: src/disks/gdu-create-other-page.c:184
+#: src/disks/gdu-create-other-page.c:157
 msgid "Flash Storage Linux Filesystem"
 msgstr "Linuxový súborový systém pre úložiská typu flash"
 
-#: src/disks/gdu-create-other-page.c:185
+#: src/disks/gdu-create-other-page.c:158
 msgid "exFAT"
 msgstr "exFAT"
 
-#: src/disks/gdu-create-other-page.c:185
+#: src/disks/gdu-create-other-page.c:158
 msgid "Flash Storage Windows Filesystem, used on SDXC cards"
 msgstr "Súborový systém Windows pre úložiská typu flash, používaný na kartách SDXC"
 
-#: src/disks/gdu-create-other-page.c:186
+#: src/disks/gdu-create-other-page.c:159
 msgid "UDF"
 msgstr "UDF"
 
-#: src/disks/gdu-create-other-page.c:186
+#: src/disks/gdu-create-other-page.c:159
 msgid "Universal Disk Format, for removable devices on many systems"
 msgstr "Univerzálny diskový formát, pre vymeniteľné zariadenia mnohých systémov"
 
-#: src/disks/gdu-create-other-page.c:187
+#: src/disks/gdu-create-other-page.c:160
 msgid "No Filesystem"
 msgstr "Žiadny súborový systém"
 
-#: src/disks/gdu-create-partition-page.c:84
+#: src/disks/gdu-create-partition-page.c:81
 msgid "Cannot create a new partition. There are already four primary partitions."
 msgstr "Nedá sa vytvoriť nový oddiel. Už existujú štyri hlavné oddiely."
 
-#: src/disks/gdu-create-partition-page.c:90
+#: src/disks/gdu-create-partition-page.c:85
 msgid "This is the last primary partition that can be created."
 msgstr "Toto je posledný hlavný oddiel, ktorý môže byť vytvorený."
 
-#: src/disks/gdu-create-password-page.h:33
+#: src/disks/gdu-create-password-page.c:43
 msgctxt "Password hint"
 msgid "Try changing some letters and numbers."
 msgstr "Skúste zmeniť niektoré písmená a čísla."
 
-#: src/disks/gdu-create-password-page.h:35 src/disks/gdu-create-password-page.h:39
+#: src/disks/gdu-create-password-page.c:45 src/disks/gdu-create-password-page.c:49
 msgctxt "Password hint"
 msgid "Try changing the password a bit more."
 msgstr "Skúste heslo ešte trochu zmeniť."
 
-#: src/disks/gdu-create-password-page.h:37
+#: src/disks/gdu-create-password-page.c:47
 msgctxt "Password hint"
 msgid "Try to avoid some of the words included in the password."
 msgstr "Skúste sa vyhnúť niektorým slovám obsiahnutým v hesle."
 
-#: src/disks/gdu-create-password-page.h:41
+#: src/disks/gdu-create-password-page.c:51
 msgctxt "Password hint"
 msgid "Try to avoid common words."
 msgstr "Skúste sa vyhnúť bežným slovám."
 
-#: src/disks/gdu-create-password-page.h:43
+#: src/disks/gdu-create-password-page.c:53
 msgctxt "Password hint"
 msgid "Try to avoid reordering existing words."
 msgstr "Skúste sa vyhnúť zmene poradia existujúcich slov."
 
-#: src/disks/gdu-create-password-page.h:45
+#: src/disks/gdu-create-password-page.c:55
 msgctxt "Password hint"
 msgid "Try to use more numbers."
 msgstr "Skúste použiť viac čísel."
 
-#: src/disks/gdu-create-password-page.h:47
+#: src/disks/gdu-create-password-page.c:57
 msgctxt "Password hint"
 msgid "Try to use more uppercase letters."
 msgstr "Skúste použiť viac veľkých písmen."
 
-#: src/disks/gdu-create-password-page.h:49
+#: src/disks/gdu-create-password-page.c:59
 msgctxt "Password hint"
 msgid "Try to use more lowercase letters."
 msgstr "Skúste použiť viac malých písmen."
 
-#: src/disks/gdu-create-password-page.h:51
+#: src/disks/gdu-create-password-page.c:61
 msgctxt "Password hint"
 msgid "Try to use more special characters, like punctuation."
 msgstr "Skúste použiť viac špeciálnych znakov ako sú interpunkčné znamienka."
 
-#: src/disks/gdu-create-password-page.h:53
+#: src/disks/gdu-create-password-page.c:63
 msgctxt "Password hint"
 msgid "Try to use a mixture of letters, numbers and punctuation."
 msgstr "Skúste použiť zmes písmen, čísel a interpunkčných znamienok."
 
-#: src/disks/gdu-create-password-page.h:55
+#: src/disks/gdu-create-password-page.c:65
 msgctxt "Password hint"
 msgid "Try to avoid repeating the same character."
 msgstr "Skúste sa vyhnúť opakovaniu toho istého znaku."
 
-#: src/disks/gdu-create-password-page.h:57
+#: src/disks/gdu-create-password-page.c:67
 msgctxt "Password hint"
 msgid "Try to avoid repeating the same type of character: you need to mix up letters, numbers and punctuation."
 msgstr "Skúste sa vyhnúť opakovaniu toho istého znaku: použite zmes písmen, čísiel a interpunkčných znamienok."
 
-#: src/disks/gdu-create-password-page.h:59
+#: src/disks/gdu-create-password-page.c:69
 msgctxt "Password hint"
 msgid "Try to avoid sequences like 1234 or abcd."
 msgstr "Skúste sa vyhnúť frázam ako 1234 alebo abcd."
 
-#: src/disks/gdu-create-password-page.h:61
+#: src/disks/gdu-create-password-page.c:71
 msgctxt "Password hint"
 msgid "Mix uppercase and lowercase and try to use a number or two."
 msgstr "Pomiešajte veľké a malé písmená a skúste použiť číslicu alebo dve."
 
-#: src/disks/gdu-create-password-page.h:63
+#: src/disks/gdu-create-password-page.c:73
 msgctxt "Password hint"
 msgid "Adding more letters, numbers and punctuation will make the password stronger."
 msgstr "Pridaním viacerých písmen, číslic a interpunkčných znamienok heslo ešte zosilníte."
 
-#: src/disks/gdu-disk-settings-dialog.c:293
+#: src/disks/gdu-disk-settings-dialog.c:272
 msgctxt "standby-value"
 msgid "Never"
 msgstr "Nikdy"
 
-#: src/disks/gdu-disk-settings-dialog.c:312
+#: src/disks/gdu-disk-settings-dialog.c:280
 msgctxt "standby-value"
 msgid "Vendor-defined"
 msgstr "Určené výrobcom"
 
-#: src/disks/gdu-disk-settings-dialog.c:316
+#: src/disks/gdu-disk-settings-dialog.c:282
 msgctxt "standby-value"
 msgid "Reserved"
 msgstr "Rezervované"
 
-#: src/disks/gdu-disk-settings-dialog.c:337
+#: src/disks/gdu-disk-settings-dialog.c:297
 msgctxt "apm-level"
 msgid "255 (Disabled)"
 msgstr "255 (Zakázané)"
 
-#: src/disks/gdu-disk-settings-dialog.c:341
+#: src/disks/gdu-disk-settings-dialog.c:299
 #, c-format
 msgctxt "apm-level"
 msgid "%d (Spin-down permitted)"
 msgstr "%d (Zastavenie otáčania povolené)"
 
-#: src/disks/gdu-disk-settings-dialog.c:345
+#: src/disks/gdu-disk-settings-dialog.c:301
 #, c-format
 msgctxt "apm-level"
 msgid "%d (Spin-down not permitted)"
 msgstr "%d (Zastavenie otáčania zakázané)"
 
-#: src/disks/gdu-disk-settings-dialog.c:360
+#: src/disks/gdu-disk-settings-dialog.c:314
 msgctxt "aam-level"
 msgid "0 (Disabled)"
 msgstr "0 (Zakázané)"
 
-#: src/disks/gdu-disk-settings-dialog.c:398
+#: src/disks/gdu-disk-settings-dialog.c:343
 msgid "Error setting configuration"
 msgstr "Chyba pri nastavovaní konfigurácie"
 
 #. Translators: This is a mark on the Standby scale. The string should be as short as possible
-#: src/disks/gdu-disk-settings-dialog.c:451
+#: src/disks/gdu-disk-settings-dialog.c:386
 msgid "Never"
 msgstr "Nikdy"
 
 #. Translators: This is a mark on the Standby scale. The string should be as short as possible
-#: src/disks/gdu-disk-settings-dialog.c:453
+#: src/disks/gdu-disk-settings-dialog.c:388
 msgid "5 minutes"
 msgstr "5 minút"
 
 #. Translators: This is a mark on the Standby scale. The string should be as short as possible
-#: src/disks/gdu-disk-settings-dialog.c:455
+#: src/disks/gdu-disk-settings-dialog.c:390
 msgid "10 minutes"
 msgstr "10 minút"
 
 #. Translators: This is a mark on the Standby scale. The string should be as short as possible
-#: src/disks/gdu-disk-settings-dialog.c:457
+#: src/disks/gdu-disk-settings-dialog.c:392
 msgid "15 minutes"
 msgstr "15 minút"
 
 #. Translators: This is a mark on the Standby scale. The string should be as short as possible
-#: src/disks/gdu-disk-settings-dialog.c:459
+#: src/disks/gdu-disk-settings-dialog.c:394
 msgid "3 hours"
 msgstr "3 hodiny"
 
 #. Translators: This is a mark on the APM scale. The string should be as short as possible
-#: src/disks/gdu-disk-settings-dialog.c:463
+#: src/disks/gdu-disk-settings-dialog.c:398
 msgid "Save Power"
 msgstr "Úspora energie"
 
 # DK: zvazoval som este nieco ako "zastavenie" disku
 # PM: som za zastavenie
-#. Translators: This is a mark on the APM scale. The string should be as short as possible. The left arrow ("←") is to signify that the left part of the scale offers spindown. In RTL locales, please use a right arrow ("→") instead.
-#: src/disks/gdu-disk-settings-dialog.c:465
+#. Translators: This is a mark on the APM scale. The string should be as short as possible. The left arrow
+#. ("←") is to signify that the left part of the scale offers spindown. In RTL locales, please use a right
+#. arrow ("→") instead.
+#: src/disks/gdu-disk-settings-dialog.c:402
 msgid "← Spindown"
 msgstr "← Vypnutie"
 
 #. Translators: This is a mark on the APM scale. The string should be as short as possible
-#: src/disks/gdu-disk-settings-dialog.c:467
+#: src/disks/gdu-disk-settings-dialog.c:404
 msgid "Perform Better"
 msgstr "Vyšší výkon"
 
 #. Translators: This is a mark on the AAM scale. The string should be as short as possible
-#: src/disks/gdu-disk-settings-dialog.c:471
+#: src/disks/gdu-disk-settings-dialog.c:408
 msgid "Quiet (Slow)"
 msgstr "Potichu (Pomalé)"
 
 #. Translators: This is a mark on the AAM scale. The string should be as short as possible
-#: src/disks/gdu-disk-settings-dialog.c:473
+#: src/disks/gdu-disk-settings-dialog.c:410
 msgid "Loud (Fast)"
 msgstr "Hlasno (Rýchle)"
 
-#: src/disks/gdu-drive-view.c:142
+#: src/disks/gdu-drive-view.c:138
 msgid "Copied drive model to clipboard"
 msgstr "Model jednotky bol skopírovaný do schránky"
 
-#: src/disks/gdu-drive-view.c:151
+#: src/disks/gdu-drive-view.c:148
 msgid "Copied drive serial to clipboard"
 msgstr "Sériové číslo jednotky bolo skopírované do schránky"
 
-#: src/disks/gdu-drive-view.c:290
+#: src/disks/gdu-drive-view.c:255
 msgid "An error occurred when trying to put the drive into standby mode"
 msgstr "Vyskytla sa chyba pri pokuse o prepnutie jednotky do pohotovostného režimu"
 
-#: src/disks/gdu-drive-view.c:322
+#: src/disks/gdu-drive-view.c:279
 msgid "An error occurred when trying to wake up the drive from standby mode"
 msgstr "Vyskytla sa chyba pri pokuse o prebudenie jednotky z pohotovostného režimu"
 
-#: src/disks/gdu-drive-view.c:354
+#: src/disks/gdu-drive-view.c:303
+#| msgid "Error deleting loop device"
+msgid "Error detaching loop device"
+msgstr "Chyba pri odpájaní zariadenia slučky"
+
+#: src/disks/gdu-drive-view.c:326
+#| msgid "Error ejecting media"
+msgid "Error ejecting drive"
+msgstr "Chyba pri vysúvaní jednotky"
+
+#. Translators: Heading for ejecting a device with multiple drives
+#: src/disks/gdu-drive-view.c:368
+#| msgid "Are you sure you want to erase the disks?"
+msgid "Are you sure you want to eject the drives?"
+msgstr "Naozaj chcete vysunúť jednotky?"
+
+#. Translators: Message for ejecting a device with multiple drives
+#: src/disks/gdu-drive-view.c:370
+#| msgid "This operation will prepare the system for the following drives to be powered down and removed."
+msgid "This operation will prepare the system for the following drives to be ejected."
+msgstr "Táto operácia pripraví systém na vysunutie nasledovných jednotiek."
+
+#: src/disks/gdu-drive-view.c:371
+msgid "_Eject"
+msgstr "_Vysunúť"
+
+#: src/disks/gdu-drive-view.c:388
 msgid "Error powering off drive"
 msgstr "Chyba pri vypínaní jednotky"
 
 #. Translators: Heading for powering off a device with multiple drives
-#: src/disks/gdu-drive-view.c:411
+#: src/disks/gdu-drive-view.c:431
 msgid "Are you sure you want to power off the drives?"
 msgstr "Naozaj chcete vypnúť jednotky?"
 
-#. Translators: Message for powering off a device with multiple drives
-#: src/disks/gdu-drive-view.c:413
+#: src/disks/gdu-drive-view.c:434
 msgid "This operation will prepare the system for the following drives to be powered down and removed."
 msgstr "Táto operácia pripraví systém na vypnutie a odstránenie nasledovných jednotiek."
 
 # GtkLabel label
-#: src/disks/gdu-drive-view.c:414
+#: src/disks/gdu-drive-view.c:435
 msgid "_Power Off"
 msgstr "_Vypnúť"
 
-#: src/disks/gdu-edit-filesystem-dialog.c:51
+#: src/disks/gdu-edit-filesystem-dialog.c:47
 msgid "Error setting label"
 msgstr "Chyba pri nastavovaní menovky"
 
-#: src/disks/gdu-edit-partition-dialog.c:115
+#: src/disks/gdu-edit-partition-dialog.c:111
 msgid "Error setting partition type"
 msgstr "Chyba pri nastavovaní typu oddielu"
 
-#: src/disks/gdu-edit-partition-dialog.c:128
+#: src/disks/gdu-edit-partition-dialog.c:121
 msgid "Error setting partition name"
 msgstr "Chyba pri nastavovaní názvu oddielu"
 
-#: src/disks/gdu-edit-partition-dialog.c:141
+#: src/disks/gdu-edit-partition-dialog.c:131
 msgid "Error setting partition flags"
 msgstr "Chyba pri nastavovaní príznakov oddielu"
 
 # GtkComboBox tooltip_markup
-#: src/disks/gdu-edit-partition-dialog.c:310
+#: src/disks/gdu-edit-partition-dialog.c:285
 msgid "The partition type as a 8-bit unsigned integer"
 msgstr "Typ oddielu ako 8 bitová číselná hodnota bez znamienka"
 
 # GtkCheckButton label
-#: src/disks/gdu-edit-partition-dialog.c:311
+#: src/disks/gdu-edit-partition-dialog.c:286
 msgid "_Bootable"
 msgstr "_Zavádzací"
 
-#: src/disks/gdu-edit-partition-dialog.c:313
+#: src/disks/gdu-edit-partition-dialog.c:288
 msgid ""
 "A flag used by the Platform bootloader to determine where the OS should be loaded from. Sometimes the partition with this flag set is "
 "referred to as the “active” partition"
@@ -1719,43 +1856,43 @@ msgstr ""
 "Príznak používaný zavádzačom na určenie toho, odkiaľ sa má zavádzať operačný systém. Niekedy sa oddiel s týmto príznakom označuje aj "
 "pojmom „aktívny“ oddiel"
 
-#: src/disks/gdu-encryption-options-dialog.c:135
+#: src/disks/gdu-encryption-options-dialog.c:127
 msgid "Error removing /etc/crypttab entry"
 msgstr "Chyba pri odstraňovaní záznamu z /etc/crypttab"
 
-#: src/disks/gdu-encryption-options-dialog.c:152
+#: src/disks/gdu-encryption-options-dialog.c:140
 msgid "Error adding /etc/crypttab entry"
 msgstr "Chyba pri pridávaní záznamu do /etc/crypttab"
 
-#: src/disks/gdu-encryption-options-dialog.c:172
+#: src/disks/gdu-encryption-options-dialog.c:155
 msgid "Error updating /etc/crypttab entry"
 msgstr "Chyba pri aktualizovaní záznamu v /etc/crypttab"
 
 #  PM: je tu správny rod? ku čomu sa to vzťahuje? (podľa zdrojaku to má niečo s passprhrase)
 # PK: podla zdrojaku to je pravdepodobne heslo
-#: src/disks/gdu-encryption-options-dialog.c:215 src/disks/gdu-encryption-options-dialog.c:230
+#: src/disks/gdu-encryption-options-dialog.c:193 src/disks/gdu-encryption-options-dialog.c:203
 msgid "Will be created"
 msgstr "Bude vytvorené"
 
-#: src/disks/gdu-encryption-options-dialog.c:217 src/disks/gdu-encryption-options-dialog.c:237
+#: src/disks/gdu-encryption-options-dialog.c:195 src/disks/gdu-encryption-options-dialog.c:208
 msgid "None"
 msgstr "Žiadne"
 
-#: src/disks/gdu-encryption-options-dialog.c:239
+#: src/disks/gdu-encryption-options-dialog.c:210
 msgid "Will be deleted"
 msgstr "Bude odstránené"
 
 #  list store item
-#: src/disks/gdu-format-disk-dialog.c:95
+#: src/disks/gdu-format-disk-dialog.c:87
 msgid "Error formatting disk"
 msgstr "Chyba pri formátovaní disku"
 
 #. Translators: warning used for quick format
-#: src/disks/gdu-format-disk-dialog.c:174
+#: src/disks/gdu-format-disk-dialog.c:150
 msgid "All data on the disk will be lost but may still be recoverable by data recovery services"
 msgstr "Všetky údaje na disku budú stratené, ale môžu byť stále obnovené pomocou služieb na obnovu údajov"
 
-#: src/disks/gdu-format-disk-dialog.c:177
+#: src/disks/gdu-format-disk-dialog.c:153
 msgid ""
 "<b>Tip</b>: If you are planning to recycle, sell or give away your old computer or disk, you should use a more thorough erase type to "
 "keep your private information from falling into the wrong hands"
@@ -1764,17 +1901,17 @@ msgstr ""
 "informácií použiť dôkladnejšie zmazanie a vyhnúť sa tak ich zneužitiu"
 
 #. Translators: warning used when overwriting data
-#: src/disks/gdu-format-disk-dialog.c:184
+#: src/disks/gdu-format-disk-dialog.c:158
 msgid "All data on the disk will be overwritten and will likely not be recoverable by data recovery services"
 msgstr "Všetky údaje na disku budú prepísané a pravdepodobne ich nebude možné obnoviť službami na obnovu údajov"
 
 # GtkDialog title
-#: src/disks/gdu-format-disk-dialog.c:204
+#: src/disks/gdu-format-disk-dialog.c:178
 msgid "Format Disk?"
 msgstr "Formátovať disk?"
 
 # button
-#: src/disks/gdu-format-disk-dialog.c:206 src/disks/ui/gdu-format-disk-dialog.ui:26
+#: src/disks/gdu-format-disk-dialog.c:180 src/resources/ui/gdu-format-disk-dialog.blp:27
 msgid "_Format"
 msgstr "_Formátovať"
 
@@ -1782,7 +1919,7 @@ msgstr "_Formátovať"
 #. * some specificed duration but may take longer. The %s is a
 #. * time duration e.g. "8 hours and 28 minutes"
 #.
-#: src/disks/gdu-format-disk-dialog.c:240
+#: src/disks/gdu-format-disk-dialog.c:210
 #, c-format
 msgid "At least %s"
 msgstr "Aspoň %s"
@@ -1791,160 +1928,191 @@ msgstr "Aspoň %s"
 #. * approximately some specificed duration. The %s is a time
 #. * duration e.g. "2 hours and 2 minutes"
 #.
-#: src/disks/gdu-format-disk-dialog.c:250
+#: src/disks/gdu-format-disk-dialog.c:218
 #, c-format
 msgid "Approximately %s"
 msgstr "Približne %s"
 
-#: src/disks/gdu-format-volume-dialog.c:198
+#: src/disks/gdu-format-volume-dialog.c:173
 msgid "_Previous"
 msgstr "_Späť"
 
-#: src/disks/gdu-format-volume-dialog.c:203
+#: src/disks/gdu-format-volume-dialog.c:176
 msgid "Cre_ate"
 msgstr "V_ytvoriť"
 
 # button
-#: src/disks/gdu-format-volume-dialog.c:204
+#: src/disks/gdu-format-volume-dialog.c:176
 msgid "Form_at"
 msgstr "Formátov_ať"
 
-#: src/disks/gdu-format-volume-dialog.c:211
+#: src/disks/gdu-format-volume-dialog.c:180
 msgid "N_ext"
 msgstr "Ďa_lej"
 
-#: src/disks/gdu-format-volume-dialog.c:234
+#: src/disks/gdu-format-volume-dialog.c:198
 msgid "Error formatting volume"
 msgstr "Chyba pri formátovaní zväzku"
 
-#: src/disks/gdu-format-volume-dialog.c:398
+#: src/disks/gdu-format-volume-dialog.c:317
 msgid "Error creating partition"
 msgstr "Chyba pri vytváraní oddielu"
 
 # GtkDialog title
-#: src/disks/gdu-format-volume-dialog.c:530 src/disks/ui/gdu-block-row.ui:53
+#: src/disks/gdu-format-volume-dialog.c:436 src/resources/ui/gdu-block-row.blp:46
 msgid "Create Partition"
 msgstr "Vytvorenie oddielu"
 
 # GtkDialog title
-#: src/disks/gdu-format-volume-dialog.c:537
+#: src/disks/gdu-format-volume-dialog.c:442
 msgid "Format Volume"
 msgstr "Formátovanie zväzku"
 
 # list store item
-#: src/disks/gdu-format-volume-dialog.c:543
+#: src/disks/gdu-format-volume-dialog.c:446
 msgid "Custom Format"
 msgstr "Vlastný formát"
 
-#: src/disks/gdu-format-volume-dialog.c:549
+#: src/disks/gdu-format-volume-dialog.c:451
 msgid "Set Password"
 msgstr "Nastavenie hesla"
 
-#: src/disks/gdu-format-volume-dialog.c:557
+#: src/disks/gdu-format-volume-dialog.c:456
 msgid "Confirm Details"
 msgstr "Potvrdenie podrobností"
 
-#: src/disks/gdu-mount-options-dialog.c:328
+#: src/disks/gdu-job-row.c:43
+msgid "Queued"
+msgstr "V poradí"
+
+#: src/disks/gdu-job-row.c:46
+#| msgid "Cancel"
+msgid "Canceling"
+msgstr "Ruší sa"
+
+#: src/disks/gdu-job-row.c:49
+msgid "Finished"
+msgstr "Dokončené"
+
+#. Translators: Shown for an active job. The first placeholder is the
+#. * percentage complete, the second is a duration such as "1 minute".
+#: src/disks/gdu-job-row.c:75
+#, c-format
+msgid "%u%% - %s left"
+msgstr "%u %% - zostáva %s"
+
+#: src/disks/gdu-job-row.c:78
+#, c-format
+msgid "%u%%"
+msgstr "%u %%"
+
+#: src/disks/gdu-job-row.c:81
+msgid "Running"
+msgstr "Prebieha"
+
+# GtkDialog title
+#: src/disks/gdu-job-row.c:120
+#| msgid "Drive Options"
+msgid "Disk Operation"
+msgstr "Operácia na disku"
+
+#: src/disks/gdu-mount-options-dialog.c:280
 msgid "Error updating /etc/fstab entry"
 msgstr "Chyba pri aktualizovaní záznamu v /etc/fstab"
 
-#: src/disks/gdu-mount-options-dialog.c:351
+#: src/disks/gdu-mount-options-dialog.c:297
 msgid "Error adding new /etc/fstab entry"
 msgstr "Chyba pri pridávaní nového záznamu do /etc/fstab"
 
-#: src/disks/gdu-mount-options-dialog.c:374
+#: src/disks/gdu-mount-options-dialog.c:314
 msgid "Error removing old /etc/fstab entry"
 msgstr "Chyba pri odstraňovaní starého záznamu z /etc/fstab"
 
-#: src/disks/gdu-new-disk-image-dialog.c:78 src/disks/gdu-new-disk-image-dialog.c:116 src/disks/gdu-window.c:77
-msgid "Error attaching disk image"
-msgstr "Chyba pri pričleňovaní obrazu disku"
-
-#: src/disks/gdu-new-disk-image-dialog.c:172
+#: src/disks/gdu-new-disk-image-dialog.c:152
 msgid "Error writing file"
 msgstr "Chyba pri zapisovaní súboru"
 
 #. Translators: The suggested name for the disk image to create.
 #. *              The %s is today's date and time, e.g. "March 2, 1976 6:25AM".
 #.
-#: src/disks/gdu-new-disk-image-dialog.c:325
+#: src/disks/gdu-new-disk-image-dialog.c:292
 #, c-format
 msgid "Unnamed (%s).img"
 msgstr "Nepomenovaný (%s).img"
 
-#: src/disks/gdu-resize-volume-dialog.c:160
+#: src/disks/gdu-resize-volume-dialog.c:151
 msgid "Error mounting filesystem to calculate minimum size"
 msgstr "Chyba pri pripájaní súborového systému kvôli výpočtu minimálnej veľkosti"
 
-#: src/disks/gdu-resize-volume-dialog.c:211 src/disks/ui/gdu-resize-volume-dialog.ui:65
+#: src/disks/gdu-resize-volume-dialog.c:196 src/resources/ui/gdu-resize-volume-dialog.blp:61
 msgid "Current Size"
 msgstr "Aktuálna veľkosť"
 
-#: src/disks/gdu-resize-volume-dialog.c:214 src/disks/ui/gdu-resize-volume-dialog.ui:73
+#: src/disks/gdu-resize-volume-dialog.c:199 src/resources/ui/gdu-resize-volume-dialog.blp:69
 msgid "Minimum Size"
 msgstr "Minimálna veľkosť"
 
-#: src/disks/gdu-resize-volume-dialog.c:240 src/disks/gdu-resize-volume-dialog.c:360 src/disks/gdu-resize-volume-dialog.c:507
+#: src/disks/gdu-resize-volume-dialog.c:221 src/disks/gdu-resize-volume-dialog.c:314 src/disks/gdu-resize-volume-dialog.c:431
 msgid "Error resizing partition"
 msgstr "Chyba pri zmene veľkosti oddielu"
 
-#: src/disks/gdu-resize-volume-dialog.c:258 src/disks/gdu-resize-volume-dialog.c:296 src/disks/gdu-resize-volume-dialog.c:410
-#: src/disks/gdu-resize-volume-dialog.c:457
+#: src/disks/gdu-resize-volume-dialog.c:235 src/disks/gdu-resize-volume-dialog.c:265 src/disks/gdu-resize-volume-dialog.c:351
+#: src/disks/gdu-resize-volume-dialog.c:388
 msgid "Error resizing filesystem"
 msgstr "Chyba pri zmene veľkosti súborového systému"
 
-#: src/disks/gdu-resize-volume-dialog.c:277 src/disks/gdu-resize-volume-dialog.c:386
+#: src/disks/gdu-resize-volume-dialog.c:250 src/disks/gdu-resize-volume-dialog.c:332
 msgid "Error repairing filesystem after resize"
 msgstr "Chyba pri opravovaní súborového systému po zmene veľkosti"
 
-#: src/disks/gdu-resize-volume-dialog.c:319 src/disks/gdu-resize-volume-dialog.c:433
+#: src/disks/gdu-resize-volume-dialog.c:282 src/disks/gdu-resize-volume-dialog.c:369
 msgid "Error repairing filesystem"
 msgstr "Chyba pri opravovaní súborového systému"
 
-#: src/disks/gdu-resize-volume-dialog.c:481
+#: src/disks/gdu-resize-volume-dialog.c:411
 msgid "Resizing not ready"
 msgstr "Zmena veľkosti nie je pripravená"
 
-#: src/disks/gdu-resize-volume-dialog.c:482
+#: src/disks/gdu-resize-volume-dialog.c:411
 msgid "Waited too long for the filesystem"
 msgstr "Čakalo sa príliš dlho na súborový systém"
 
-#: src/disks/gdu-resize-volume-dialog.c:613
+#: src/disks/gdu-resize-volume-dialog.c:515
 msgid "Error mounting the filesystem"
 msgstr "Chyba pri pripájaní súborového systému"
 
-#: src/disks/gdu-unlock-dialog.c:130 src/disks/ui/gdu-restore-disk-image-dialog.ui:49 src/disks/ui/gdu-unlock-dialog.ui:72
+#: src/disks/gdu-unlock-dialog.c:116 src/resources/ui/gdu-attach-disk-image-dialog.blp:38
+#: src/resources/ui/gdu-restore-disk-image-dialog.blp:45 src/resources/ui/gdu-unlock-dialog.blp:62
 msgid "None Selected"
 msgstr "Žiadny výber"
 
 # dialog title
-#: src/disks/gdu-unlock-dialog.c:139
+#: src/disks/gdu-unlock-dialog.c:125
 msgid "Select keyfiles to unlock this volume."
 msgstr "Výber kľúčových súborov na odomknutie tohto zväzku."
 
-#: src/disks/gdu-unlock-dialog.c:161
+#: src/disks/gdu-unlock-dialog.c:139
 msgid "Error unlocking device"
 msgstr "Chyba pri odomykaní zariadenia"
 
-# window title
-#: src/disks/gdu-window.c:175
-msgid "Select a Disk Image to Attach"
-msgstr "Výber obrazu disku na pričlenenie"
-
-#: src/disks/gduxzdecompressor.c:122
+#: src/disks/gduxzdecompressor.c:108
 msgid "Invalid compressed data"
 msgstr "Neplatné zabalené údaje"
 
-#: src/disks/gduxzdecompressor.c:129
+#: src/disks/gduxzdecompressor.c:113
 msgid "Not enough memory"
 msgstr "Nedostatok pamäte"
 
-#: src/disks/gduxzdecompressor.c:136
+#: src/disks/gduxzdecompressor.c:118
 #, c-format
 msgid "Internal error"
 msgstr "Vnútorná chyba"
 
-#: src/disks/gduxzdecompressor.c:151
+#. LZMA_FINISH not set, so this means no progress could be made
+#. * We do have output space, so this should only happen if we
+#. * have no input but need some.
+#.
+#: src/disks/gduxzdecompressor.c:131
 msgid "Need more input"
 msgstr "Na vstupe sa očakáva viac"
 
@@ -1952,19 +2120,17 @@ msgstr "Na vstupe sa očakáva viac"
 msgid "File does not appear to be XZ compressed"
 msgstr "Súbor nevyzerá byť zabalený pomocou XZ"
 
-#: src/disks/restore_disk_image_dialog.rs:237
-msgid "{} when decompressed"
-msgstr "{} po rozbalení"
-
 #: src/disks/restore_disk_image_dialog.rs:246
 msgid "Cannot restore image of size 0"
 msgstr "Nedá sa obnoviť obraz s nulovou veľkosťou"
 
 #: src/disks/restore_disk_image_dialog.rs:250
+#, rust-format
 msgid "The disk image is {} smaller than the target device"
 msgstr "Obraz disku je o {} menší ako cieľové zariadenie"
 
 #: src/disks/restore_disk_image_dialog.rs:255
+#, rust-format
 msgid "The disk image is {} bigger than the target device"
 msgstr "Obraz disku je o {} väčší ako cieľové zariadenie"
 
@@ -2008,1191 +2174,20 @@ msgstr "Chyba pri obnovovaní obrazu disku"
 msgid "Choose a disk image to restore."
 msgstr "Výber obrazu disku na obnovenie."
 
-# GtkDialog title
-#: src/disks/ui/erase-multiple-disks-dialog.ui:7
-msgid "Erase Multiple Disks"
-msgstr "Vymazanie viacerých diskov"
-
-# GtkButton label
-#: src/disks/ui/erase-multiple-disks-dialog.ui:31
-msgid "_Erase…"
-msgstr "_Vymazať…"
-
-# GtkLabel label
-#: src/disks/ui/erase-multiple-disks-dialog.ui:52
-msgid "Erase _Type"
-msgstr "_Typ vymazania"
-
-# GtkDialog title
-#: src/disks/ui/gdu-ata-smart-dialog.ui:4
-msgid "SMART Data & Self-Tests"
-msgstr "Údaje SMART a samokontroly"
-
-# GtkLabel label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:30
-msgid "Powered On"
-msgstr "V prevádzke"
-
-# GtkLabel label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:55
-msgid "Updated"
-msgstr "Aktualizované"
-
-# GtkLabel label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:105
-msgid "Self-test Result"
-msgstr "Výsledky samokontroly"
-
-# GtkLabel label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:118
-msgid "Self-assessment"
-msgstr "Samozhodnotenie"
-
-# GtkLabel label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:131
-msgid "Overall Assessment"
-msgstr "Celkové zhodnotenie"
-
-# tooltip
-#: src/disks/ui/gdu-ata-smart-dialog.ui:181
-msgid "Click to toggle whether SMART is enabled for the hard disk"
-msgstr "Kliknutím povolíte alebo zakážete systém SMART pevného disku"
-
-# GtkLabel label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:190
-msgid "SMART _Attributes"
-msgstr "_Atribúty SMART"
-
-# GtkButton label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:232
-msgid "_Start Self-test"
-msgstr "Spustiť _samokontrolu"
-
-#: src/disks/ui/gdu-ata-smart-dialog.ui:233
-msgid "Click to start a SMART self-test"
-msgstr "Kliknutím spustíte samokontrolu systému SMART"
-
-# GtkButton label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:242
-msgid "_Stop Self-test"
-msgstr "_Zastaviť samokontrolu"
-
-# tooltip
-#: src/disks/ui/gdu-ata-smart-dialog.ui:243
-msgid "Click to stop the SMART self-test currently in progress"
-msgstr "Kliknutím zastavíte práve prebiehajúcu samokontrolu systému SMART"
-
-#: src/disks/ui/gdu-ata-smart-dialog.ui:249
-msgid "Refresh"
-msgstr "Obnoviť"
-
-# tooltip
-#: src/disks/ui/gdu-ata-smart-dialog.ui:250
-msgid "Click to force re-reading SMART data from the hard disk"
-msgstr "Kliknutím vynútite znovunačítanie údajov systému SMART z pevného disku"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:263
-msgid "_Short"
-msgstr "_Krátky"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:267
-msgid "_Extended"
-msgstr "_Rozšírený"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-ata-smart-dialog.ui:271
-msgid "_Conveyance"
-msgstr "Po _preprave"
-
-# GtkDialog title
-#: src/disks/ui/gdu-benchmark-dialog.ui:4 src/disks/ui/gdu-benchmark-dialog.ui:47
-msgid "Benchmark"
-msgstr "Skúška výkonu"
-
-# GtkButton label
-#: src/disks/ui/gdu-benchmark-dialog.ui:33
-msgid "_Start…"
-msgstr "Spustiť…"
-
-#: src/disks/ui/gdu-benchmark-dialog.ui:60
-msgid "Benchmarking measures the transfer rate for different areas of the disk. It also measures seek times from one area to another."
-msgstr "Skúška výkonu zmeria prenosovú rýchlosť na rôznych oblastiach disku. Tiež zmeria časy presúvania z jednej oblasti na inú."
-
-#: src/disks/ui/gdu-benchmark-dialog.ui:65
-msgid "Transfer S_amples"
-msgstr "_Prenosové vzorky"
-
-#: src/disks/ui/gdu-benchmark-dialog.ui:80
-msgid "Transfer Sample S_ize"
-msgstr "Veľ_kosť prenosovej vzorky"
-
-# GtkLabel label
-#: src/disks/ui/gdu-benchmark-dialog.ui:96
-msgid "_Access Time Samples"
-msgstr "Vzorky _prístupovej doby"
-
-# GtkButton label
-#: src/disks/ui/gdu-benchmark-dialog.ui:115
-msgid "_Write Benchmark"
-msgstr "Skúšk_a výkonu pre zápis"
-
-#: src/disks/ui/gdu-benchmark-dialog.ui:117
-msgid "Data should be backed up before using this feature"
-msgstr "Údaje by mali byť zálohované pred použitím tejto funkcie"
-
-# GtkLabel label
-#: src/disks/ui/gdu-benchmark-dialog.ui:142
-msgid "Sample Size"
-msgstr "Veľkosť vzorky"
-
-# GtkLabel label
-#: src/disks/ui/gdu-benchmark-dialog.ui:151
-msgid "Average Read Rate"
-msgstr "Priemerná rýchlosť čítania"
-
-# GtkLabel label
-#: src/disks/ui/gdu-benchmark-dialog.ui:161
-msgid "Average Write Rate"
-msgstr "Priemerná rýchlosť zápisu"
-
-# GtkLabel label
-#: src/disks/ui/gdu-benchmark-dialog.ui:171
-msgid "Average Access Time"
-msgstr "Priemerná doba prístupu"
-
-# tooltip
-#: src/disks/ui/gdu-block-row.ui:65
-msgid "Partition Options"
-msgstr "Voľby oddielu"
-
-# GtkLabel label
-#: src/disks/ui/gdu-block-row.ui:80 src/disks/ui/gdu-drive-view.ui:102
-msgid "Size"
-msgstr "Veľkosť"
-
-# GtkLabel label
-#: src/disks/ui/gdu-block-row.ui:89
-msgid "Device ID"
-msgstr "ID zariadenia"
-
-#: src/disks/ui/gdu-block-row.ui:98
-msgid "UUID"
-msgstr "UUID"
-
-# GtkLabel label
-#: src/disks/ui/gdu-block-row.ui:107
-msgid "Partition Type"
-msgstr "Typ oddielu"
-
-#: src/disks/ui/gdu-block-row.ui:120
-msgid "Resize…"
-msgstr "Zmeniť veľkosť…"
-
-#: src/disks/ui/gdu-block-row.ui:124
-msgid "Edit"
-msgstr "Upraviť"
-
-# GtkLabel label
-#. TRANSLATORS: this should be phrased as a noun.
-#: src/disks/ui/gdu-block-row.ui:126
-msgid "Partition…"
-msgstr "Oddiel…"
-
-#: src/disks/ui/gdu-block-row.ui:130
-msgid "Filesystem…"
-msgstr "Súborový systém…"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-block-row.ui:134
-msgid "Change Passphrase…"
-msgstr "Zmeniť heslo…"
-
-# GtkDialog title
-#: src/disks/ui/gdu-block-row.ui:138
-msgid "Mount Options…"
-msgstr "Voľby pripojenia…"
-
-# GtkDialog title
-#: src/disks/ui/gdu-block-row.ui:142
-msgid "Encryption Options…"
-msgstr "Voľby šifrovania…"
-
-#: src/disks/ui/gdu-block-row.ui:146
-msgid "Take Ownership…"
-msgstr "Prevziať vlastníctvo…"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-block-row.ui:151
-msgid "Format Partition…"
-msgstr "Formátovať oddiel…"
-
-# button
-#: src/disks/ui/gdu-block-row.ui:155
-msgid "Delete…"
-msgstr "Odstrániť…"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-block-row.ui:161
-msgid "Check Filesystem…"
-msgstr "Skontrolovať súborový systém…"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-block-row.ui:165
-msgid "Repair Filesystem…"
-msgstr "Opraviť súborový systém…"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-block-row.ui:169
-msgid "Benchmark Partition…"
-msgstr "Vyskúšať výkon oddielu…"
-
-#: src/disks/ui/gdu-block-row.ui:175
-msgid "Create Partition Image…"
-msgstr "Vytvoriť obraz oddielu…"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-block-row.ui:179
-msgid "Restore Partition Image…"
-msgstr "Obnoviť obraz oddielu…"
-
-# GtkDialog title
-#: src/disks/ui/gdu-change-passphrase-dialog.ui:4 src/disks/ui/gdu-change-passphrase-dialog.ui:22
-msgid "Change Passphrase"
-msgstr "Zmena hesla"
-
-# GtkButton label
-#: src/disks/ui/gdu-change-passphrase-dialog.ui:29 src/disks/ui/gdu-edit-filesystem-dialog.ui:20
-msgid "Ch_ange"
-msgstr "Z_meniť"
-
-#: src/disks/ui/gdu-change-passphrase-dialog.ui:43
-msgid "Changing the passphrase for this device will also update the passphrase referenced by the <i>/etc/crypttab</i> file"
-msgstr "Zmena hesla pre toto zariadenie, aktualizuje aj heslo, na ktoré odkazuje súbor <i>/etc/crypttab</i>"
-
-#: src/disks/ui/gdu-change-passphrase-dialog.ui:53
-msgid "C_urrent Password"
-msgstr "Akt_uálne heslo"
-
-# GtkLabel label
-#: src/disks/ui/gdu-change-passphrase-dialog.ui:60
-msgid "_New Password"
-msgstr "_Nové heslo"
-
-# GtkLabel label
-#: src/disks/ui/gdu-change-passphrase-dialog.ui:67
-msgid "C_onfirm Password"
-msgstr "_Potvrdenie hesla"
-
-#: src/disks/ui/gdu-create-confirm-page.ui:11
-msgid "Warning: All the data on the volume will be lost"
-msgstr "Upozornenie: Všetky údaje na zväzku budú stratené"
-
-#: src/disks/ui/gdu-create-confirm-page.ui:17
-msgid "Confirm the details of the current volume before proceeding."
-msgstr "Pred pokračovaním potvrďte podrobnosti o aktuálnom zväzku."
-
-# GtkLabel label
-#: src/disks/ui/gdu-create-confirm-page.ui:27
-msgid "Device"
-msgstr "Zariadenie"
-
-# GtkLabel label
-#: src/disks/ui/gdu-create-confirm-page.ui:35
-msgid "Volume"
-msgstr "Zväzok"
-
-#: src/disks/ui/gdu-create-confirm-page.ui:43
-msgid "Used"
-msgstr "Použité"
-
-# GtkLabel label
-#: src/disks/ui/gdu-create-confirm-page.ui:52 src/disks/ui/gdu-create-disk-image-dialog.ui:48
-#: src/disks/ui/gdu-new-disk-image-dialog.ui:50
-msgid "Location"
-msgstr "Umiestnenie"
-
-# GtkButton label
-#: src/disks/ui/gdu-create-disk-image-dialog.ui:23 src/disks/ui/gdu-new-disk-image-dialog.ui:23
-msgid "C_reate"
-msgstr "Vy_tvoriť"
-
-# GtkLabel label
-#: src/disks/ui/gdu-create-disk-image-dialog.ui:42 src/disks/ui/gdu-edit-partition-dialog.ui:46
-#: src/disks/ui/gdu-new-disk-image-dialog.ui:42
-msgid "_Name"
-msgstr "_Názov"
-
-# tooltip
-#: src/disks/ui/gdu-create-disk-image-dialog.ui:51 src/disks/ui/gdu-new-disk-image-dialog.ui:53
-msgid "Select Location"
-msgstr "Vyberie umiestnenie"
-
-# GtkLabel label
-#: src/disks/ui/gdu-create-disk-image-dialog.ui:68
-msgid "Source"
-msgstr "Zdroj"
-
-# GtkLabel label
-#: src/disks/ui/gdu-create-filesystem-page.ui:14
-msgid "_Volume Name"
-msgstr "Názov _zväzku"
-
-# list store item
-#: src/disks/ui/gdu-create-filesystem-page.ui:25 src/disks/ui/gdu-format-disk-dialog.ui:43
-msgid "_Overwrite Existing Data"
-msgstr "_Prepísať existujúce údaje"
-
-#: src/disks/ui/gdu-create-filesystem-page.ui:30 src/disks/ui/gdu-edit-partition-dialog.ui:68
-#: src/disks/ui/gdu-edit-partition-dialog.ui:109 src/disks/ui/gdu-edit-partition-dialog.ui:150 src/disks/ui/gdu-format-disk-dialog.ui:48
-#: src/disks/ui/gdu-take-ownership-dialog.ui:17 src/disks/ui/gdu-unlock-dialog.ui:107 src/disks/ui/gdu-unlock-dialog.ui:148
-msgid "More Information"
-msgstr "Viac informácií"
-
-#: src/disks/ui/gdu-create-filesystem-page.ui:42 src/disks/ui/gdu-format-disk-dialog.ui:60
-msgid "Ensures that existing data cannot be recovered. This option slows down formatting."
-msgstr "Zaistí, že existujúce dáta nebude možné obnoviť. Táto voľba spomalí formátovanie."
-
-#: src/disks/ui/gdu-create-filesystem-page.ui:70
-msgid "For use only with Linux systems"
-msgstr "Iba pre použitie so systémami Linux"
-
-#: src/disks/ui/gdu-create-filesystem-page.ui:84
-msgid "For use with Windows"
-msgstr "Pre použitie so systémom Windows"
-
-# list store item - combobox výber súborového systému
-#: src/disks/ui/gdu-create-filesystem-page.ui:98
-msgid "For use with all systems and devices"
-msgstr "Pre použitie so všetkými systémami a zariadeniami"
-
-#: src/disks/ui/gdu-create-filesystem-page.ui:128
-msgid "_Password Protect Volume"
-msgstr "_Heslom chránený zväzok"
-
-#: src/disks/ui/gdu-create-filesystem-page.ui:129 src/disks/ui/gdu-create-other-page.ui:16
-msgid "Encrypts the volume using LUKS"
-msgstr "Zašifruje zväzok pomocou LUKS"
-
-#: src/disks/ui/gdu-create-other-page.ui:15
-msgid "Password Protect Volume"
-msgstr "Heslom chránený zväzok"
-
-# GtkLabel label
-#: src/disks/ui/gdu-create-partition-page.ui:26
-msgid "Partition Size"
-msgstr "Veľkosť oddielu"
-
-#: src/disks/ui/gdu-create-partition-page.ui:41
-msgid "Space following new partition"
-msgstr "Miesto nasledujúce za novým oddielom"
-
-#: src/disks/ui/gdu-create-partition-page.ui:66
-msgid "Extended Partitions can contain Logical Partitions"
-msgstr "Rozšírené oddiely môžu obsahovať logické oddiely"
-
-#: src/disks/ui/gdu-create-partition-page.ui:78 src/disks/ui/gdu-new-disk-image-dialog.ui:90
-msgid "Units"
-msgstr "Jednotky"
-
-# size of partition, GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:84 src/disks/ui/gdu-new-disk-image-dialog.ui:95 src/disks/ui/gdu-resize-volume-dialog.ui:116
-msgid "bytes"
-msgstr "bajtov"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:85 src/disks/ui/gdu-new-disk-image-dialog.ui:96 src/disks/ui/gdu-resize-volume-dialog.ui:117
-msgid "kB"
-msgstr "kB"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:86 src/disks/ui/gdu-new-disk-image-dialog.ui:97 src/disks/ui/gdu-resize-volume-dialog.ui:118
-msgid "MB"
-msgstr "MB"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:87 src/disks/ui/gdu-new-disk-image-dialog.ui:98 src/disks/ui/gdu-resize-volume-dialog.ui:119
-msgid "GB"
-msgstr "GB"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:88 src/disks/ui/gdu-new-disk-image-dialog.ui:99 src/disks/ui/gdu-resize-volume-dialog.ui:120
-msgid "TB"
-msgstr "TB"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:89 src/disks/ui/gdu-new-disk-image-dialog.ui:100
-#: src/disks/ui/gdu-resize-volume-dialog.ui:121
-msgid "PB"
-msgstr "PB"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:90 src/disks/ui/gdu-new-disk-image-dialog.ui:101
-#: src/disks/ui/gdu-resize-volume-dialog.ui:122
-msgid "KiB"
-msgstr "KiB"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:91 src/disks/ui/gdu-new-disk-image-dialog.ui:102
-#: src/disks/ui/gdu-resize-volume-dialog.ui:123
-msgid "MiB"
-msgstr "MiB"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:92 src/disks/ui/gdu-new-disk-image-dialog.ui:103
-#: src/disks/ui/gdu-resize-volume-dialog.ui:124
-msgid "GiB"
-msgstr "GiB"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:93 src/disks/ui/gdu-new-disk-image-dialog.ui:104
-#: src/disks/ui/gdu-resize-volume-dialog.ui:125
-msgid "TiB"
-msgstr "TiB"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-create-partition-page.ui:94 src/disks/ui/gdu-new-disk-image-dialog.ui:105
-#: src/disks/ui/gdu-resize-volume-dialog.ui:126
-msgid "PiB"
-msgstr "PiB"
-
-#: src/disks/ui/gdu-create-password-page.ui:8
-msgid "Data stored in the Volume will only be accessible with the correct password. Be careful not to forget it"
-msgstr "Údaje uložené na zväzku môžu byť sprístupnené iba po zadaní správneho hesla. Buďte opatrný a nezabudnite heslo"
-
-# GtkLabel label
-#: src/disks/ui/gdu-create-password-page.ui:11
-msgid "Password"
-msgstr "Heslo"
-
-# GtkLabel label
-#: src/disks/ui/gdu-create-password-page.ui:17
-msgid "Confirm Password"
-msgstr "Potvrdenie hesla"
-
-# GtkDialog title
-#: src/disks/ui/gdu-create-password-page.ui:24
-msgid "The passwords do not match."
-msgstr "Heslá sa nezhodujú."
-
-# GtkDialog title
-#: src/disks/ui/gdu-disk-settings-dialog.ui:4 src/disks/ui/gdu-disk-settings-dialog.ui:24
-msgid "Drive Settings"
-msgstr "Nastavenia jednotky"
-
-#: src/disks/ui/gdu-disk-settings-dialog.ui:29
-msgid "Sa_ve"
-msgstr "_Uložiť"
-
-# GtkLabel label
-#: src/disks/ui/gdu-disk-settings-dialog.ui:57
-msgid "Apply Standby Timeout Settings"
-msgstr "Použiť nastavenia ča_sového limitu pre pohotovostný režim"
-
-# GtkSwitch tooltip
-#: src/disks/ui/gdu-disk-settings-dialog.ui:69
-msgid "Turn on to configure Standby Timeout at startup and when the disk is connected"
-msgstr "Zapne nastavenia časového limitu pri spustení a tiež pri pripojení disku"
-
-# GtkLabel label
-#: src/disks/ui/gdu-disk-settings-dialog.ui:84
-msgid "Enter Standby After"
-msgstr "Prejsť do pohotovostného režimu po"
-
-# tab
-#: src/disks/ui/gdu-disk-settings-dialog.ui:117
-msgid "_Standby"
-msgstr "_Pohotovostný režim"
-
-# GtkLabel label
-#: src/disks/ui/gdu-disk-settings-dialog.ui:134
-msgid "Apply Advanced Power Management Settings"
-msgstr "Použiť nastavenia pokročilej správy napájania (APM)"
-
-# GtkSwitch tooltip
-#: src/disks/ui/gdu-disk-settings-dialog.ui:146
-msgid "Turn on to configure APM at startup and when the disk is connected"
-msgstr "Zapne nastavenia pokročilej správy napájania pri spustení a tiež pri pripojení disku"
-
-# GtkLabel label
-#: src/disks/ui/gdu-disk-settings-dialog.ui:161
-msgid "APM Level"
-msgstr "Úroveň pokročilej správy napájania"
-
-# GtkLabel label
-#: src/disks/ui/gdu-disk-settings-dialog.ui:192
-msgid ""
-"Aggressive spin-down may wear out the drive faster than anticipated. Please check the “Start/Stop Count” SMART attribute from time to "
-"time"
-msgstr ""
-"Násilné vypínanie disku môže mať za následok rýchlejšie opotrebovanie jednotky. Prosím, čas od času skontrolujte atribút „Počet "
-"zapnutí/vypnutí“ systému SMART"
-
-# tab
-#: src/disks/ui/gdu-disk-settings-dialog.ui:205
-msgid "A_PM"
-msgstr "_Správa spotreby"
-
-# GtkLabel label
-#: src/disks/ui/gdu-disk-settings-dialog.ui:223
-msgid "Apply Automatic Acoustic Management Settings"
-msgstr "Použiť nastavenia automatickej správy hlučnosti (AAM)"
-
-# GtkSwitch tooltip
-#: src/disks/ui/gdu-disk-settings-dialog.ui:235
-msgid "Turn on to configure AAM at startup and when the disk is connected"
-msgstr "Zapne nastavenia automatickej správy hlučnosi pri spustení a tiež pri pripojení disku"
-
-# GtkLabel label
-#: src/disks/ui/gdu-disk-settings-dialog.ui:251
-msgid "Vendor Recommended"
-msgstr "Odporúčané výrobcom"
-
-# GtkLabel label
-#: src/disks/ui/gdu-disk-settings-dialog.ui:264
-msgid "AAM Level"
-msgstr "Úroveň automatickej správy hlučnosti"
-
-# tab
-#: src/disks/ui/gdu-disk-settings-dialog.ui:314
-msgid "_AAM"
-msgstr "_Správa hlučnosti"
-
-# GtkDialog title
-#: src/disks/ui/gdu-disk-settings-dialog.ui:332
-msgid "Apply Write Cache Settings"
-msgstr "Použiť nastavenia vyrovnávacej pamäte pre zápis"
-
-# GtkSwitch tooltip
-#: src/disks/ui/gdu-disk-settings-dialog.ui:344
-msgid "Turn on to configure Write Cache setting at startup and when the disk is connected"
-msgstr "Zapne nastavenia vyrovnávacej pamäte pre zápis pri spustení a tiež pri pripojení disku"
-
-# GtkDialog title
-#: src/disks/ui/gdu-disk-settings-dialog.ui:359
-msgid "S_etting"
-msgstr "_Nastavenie"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-disk-settings-dialog.ui:373
-msgid "Enable Write Cache"
-msgstr "Povoliť vyrovnávaciu pamäť pre zápis"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-disk-settings-dialog.ui:374
-msgid "Disable Write Cache"
-msgstr "Zakázať vyrovnávaciu pamäť pre zápis"
-
-# GtkLabel label
-#: src/disks/ui/gdu-disk-settings-dialog.ui:383
-msgid ""
-"Performance is increased by enabling write caching, but leaves the system susceptible to data loss in the event of a power failure"
-msgstr ""
-"Povolením vyrovnávacej pamäte pre zápis sa zvýši výkon, ale taktiež sa systém stane viac náchylným na stratu údajov pri výpadku "
-"napájania"
-
-# tab
-#: src/disks/ui/gdu-disk-settings-dialog.ui:396
-msgid "Wr_ite Cache"
-msgstr "_Vyrovnávacia pamäť pre zápis"
-
-# GtkDialog title
-#: src/disks/ui/gdu-drive-header.ui:119 src/disks/ui/gdu-drive-view.ui:38
-msgid "Drive Information"
-msgstr "Informácie o jednotke"
-
-# GtkDialog title
-#: src/disks/ui/gdu-drive-header.ui:128
-msgid "Drive Options"
-msgstr "Voľby jednotky"
-
-#: src/disks/ui/gdu-drive-header.ui:142
-msgid "Format Disk…"
-msgstr "Formátovať disk…"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-drive-header.ui:146
-msgid "Create Disk Image…"
-msgstr "Vytvoriť obraz disku…"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-drive-header.ui:150
-msgid "Restore Disk Image…"
-msgstr "Obnoviť obraz disku…"
-
-#: src/disks/ui/gdu-drive-header.ui:156
-msgid "Benchmark Disk…"
-msgstr "Vyskúšať výkon disku…"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-drive-header.ui:160
-msgid "SMART Data & Self-Tests…"
-msgstr "Údaje SMART a samokontroly…"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-drive-header.ui:164
-msgid "Drive Settings…"
-msgstr "Nastavenia jednotky…"
-
-# tab
-#: src/disks/ui/gdu-drive-header.ui:170
-msgid "Standby"
-msgstr "Pohotovostný režim"
-
-#: src/disks/ui/gdu-drive-header.ui:174
-msgid "Wake Up"
-msgstr "Zobudiť"
-
-# GtkLabel label
-#: src/disks/ui/gdu-drive-header.ui:178
-msgid "Power Off"
-msgstr "Vypnúť"
-
-#: src/disks/ui/gdu-drive-view.ui:15
-msgid "Space Allocation"
-msgstr "Rozdelenie priestoru"
-
-# GtkLabel label
-#: src/disks/ui/gdu-drive-view.ui:23
-msgid "Volumes"
-msgstr "Zväzky"
-
-# GtkLabel label
-#: src/disks/ui/gdu-drive-view.ui:53
-msgid "Model"
-msgstr "Model"
-
-# tooltip
-#: src/disks/ui/gdu-drive-view.ui:57 src/disks/ui/gdu-drive-view.ui:77
-msgid "Copy"
-msgstr "Skopíruje"
-
-# GtkLabel label
-#: src/disks/ui/gdu-drive-view.ui:73
-msgid "Serial"
-msgstr "Sériové číslo"
-
-# GtkLabel label
-#: src/disks/ui/gdu-drive-view.ui:93 src/disks/ui/gdu-format-disk-dialog.ui:84
-msgid "Partitioning"
-msgstr "Rozdelenie"
-
-# dialog title
-#: src/disks/ui/gdu-edit-filesystem-dialog.ui:4
-msgid "Edit Filesystem"
-msgstr "Úprava súborového systému"
-
-#: src/disks/ui/gdu-edit-filesystem-dialog.ui:33
-msgid "This filesystem will be automatically unmounted prior to any changes."
-msgstr "Súborový systém bude automaticky odpojený pred vykonaním akýchkoľvek zmien."
-
-# GtkLabel label
-#: src/disks/ui/gdu-edit-filesystem-dialog.ui:42
-msgid "Label"
-msgstr "Menovka"
-
-# GtkDialog title
-#: src/disks/ui/gdu-edit-partition-dialog.ui:4
-msgid "Edit Partition"
-msgstr "Úprava oddielu"
-
-#: src/disks/ui/gdu-edit-partition-dialog.ui:21 src/disks/ui/gdu-mount-options-dialog.ui:21
-msgid "_Done"
-msgstr "_Dokončiť"
-
-# GtkLabel label
-#: src/disks/ui/gdu-edit-partition-dialog.ui:39
-msgid "_Partition Type"
-msgstr "Ty_p oddielu"
-
-# GtkComboBox tooltip_markup
-#: src/disks/ui/gdu-edit-partition-dialog.ui:41
-msgid "The partition type represented as a 32-bit GUID"
-msgstr "Typ oddielu reprezentovaný ako 32 bitový GUID"
-
-# GtkEntry tooltip_markup
-#: src/disks/ui/gdu-edit-partition-dialog.ui:48
-msgid ""
-"The partition name (up to 36 unicode characters). This is useful if you want to refer to the device via a symlink in the <b>/dev/disk/"
-"by-partlabel</b> directory"
-msgstr ""
-"Názov oddielu (možných až 36 znakov unicode), ktorý je užitočný ak chcete odkázať na zariadenie pomocou symbolického odkazu v adresári "
-"<b>/dev/disk/by-partlabel</b>"
-
-#: src/disks/ui/gdu-edit-partition-dialog.ui:60
-msgid "Flags"
-msgstr "Príznaky"
-
-# GtkCheckButton label
-#: src/disks/ui/gdu-edit-partition-dialog.ui:63
-msgid "_Legacy BIOS Bootable"
-msgstr "_Zavádzací oddiel staršieho systému BIOS"
-
-# GtkCheckButton tooltip_markup
-#: src/disks/ui/gdu-edit-partition-dialog.ui:78
-msgid "This is equivalent to Master Boot Record “bootable” flag. It is normally only used for GPT partitions on MBR systems."
-msgstr "Toto je ekvivalent príznaku „zavádzací“ hlavného zavádzacieho záznamu. Zvyčajne sa používa iba pre GPT oddiely v systémoch MBR."
-
-# GtkCheckButton label
-#: src/disks/ui/gdu-edit-partition-dialog.ui:104
-msgid "_System Partition"
-msgstr "_Systémový oddiel"
-
-# GtkCheckButton tooltip_markup
-#: src/disks/ui/gdu-edit-partition-dialog.ui:119
-msgid ""
-"Used to indicate that the partition and its contents are required for the OS/Platform to function. Special care should be taken to not "
-"delete or overwrite the contents."
-msgstr ""
-"Používa sa na určenie toho, či je oddiel a jeho obsah potrebný pre funkčnosť operačného systému alebo platformy. Pri odstraňovaní "
-"alebo prepisovaní obsahu je potrebná mimoriadna opatrnosť."
-
-#: src/disks/ui/gdu-edit-partition-dialog.ui:145
-msgid "_Hide from Firmware"
-msgstr "Skryť z _firmvéru"
-
-#: src/disks/ui/gdu-edit-partition-dialog.ui:160
-msgid "Indicates that EFI firmware should ignore the content of the partition and not try to read from it"
-msgstr "Indikuje, že firmvér EFI by mal ignorovať obsah oddielu a nemal by sa pokúšať z neho čítať"
-
-# GtkDialog title
-#: src/disks/ui/gdu-encryption-options-dialog.ui:4
-msgid "Encryption Options"
-msgstr "Voľby šifrovania"
-
-#: src/disks/ui/gdu-encryption-options-dialog.ui:14 src/libgdu/gduutils.rs:549
-msgid "Cancel"
-msgstr "Zrušiť"
-
-#: src/disks/ui/gdu-encryption-options-dialog.ui:20
-msgid "Done"
-msgstr "Dokončiť"
-
-#: src/disks/ui/gdu-encryption-options-dialog.ui:33
-msgid ""
-"Only the passphrase referenced by the <i>/etc/crypttab</i> file will be changed. To change the on-disk passphrase, use <i>Change "
-"Passphrase…</i>"
-msgstr ""
-"Budú zmenené iba heslá, na ktoré odkazuje súbor <i>/etc/crypttab</i>. Keď chcete zmeniť heslo na disku, použite <i>Zmeniť heslo…</i>"
-
-# GtkLabel label
-#: src/disks/ui/gdu-encryption-options-dialog.ui:42
-msgid "Automatic Encryption Options"
-msgstr "Voľby automatického šifrovania"
-
-# GtkLabel label
-#: src/disks/ui/gdu-encryption-options-dialog.ui:53
-msgid "Name"
-msgstr "Názov"
-
-# GtkLabel label
-#: src/disks/ui/gdu-encryption-options-dialog.ui:59
-msgid "Passphrase"
-msgstr "Heslo"
-
-#: src/disks/ui/gdu-encryption-options-dialog.ui:70
-msgid "Unlock at System Start"
-msgstr "Odomknúť pri štarte systému"
-
-#: src/disks/ui/gdu-encryption-options-dialog.ui:76
-msgid "Require Additional Authorization"
-msgstr "Požadovať dodatočné overenie totožnosti"
-
-#  list store item
-#: src/disks/ui/gdu-encryption-options-dialog.ui:82
-msgid "Additional Options"
-msgstr "Dodatočné voľby"
-
-# GtkDialog title
-#: src/disks/ui/gdu-format-disk-dialog.ui:4 src/disks/ui/gdu-format-disk-dialog.ui:21
-msgid "Format Disk"
-msgstr "Formátovanie disku"
-
-#: src/disks/ui/gdu-format-disk-dialog.ui:87
-msgid "_GUID Partition Table (GPT)"
-msgstr "_Tabuľka oddielov GUID (GPT)"
-
-#  list store item
-#: src/disks/ui/gdu-format-disk-dialog.ui:88
-msgid "Compatible with UEFI and disks over 2 TB"
-msgstr "Kompatibilná s UEFI a diskami väčšími ako 2 TB"
-
-#: src/disks/ui/gdu-format-disk-dialog.ui:101
-msgid "_Master Boot Record (MBR)"
-msgstr "_Hlavný zavádzací záznam (MBR)"
-
-#: src/disks/ui/gdu-format-disk-dialog.ui:102
-msgid "Legacy option with wide hardware compatibility"
-msgstr "Stará voľba so širokou kompatibilitou hardvéru"
-
-#  list store item
-#: src/disks/ui/gdu-format-disk-dialog.ui:115
-msgid "_No Partitioning"
-msgstr "Bez rozdele_nia"
-
-#: src/disks/ui/gdu-format-disk-dialog.ui:116
-msgid "Disk will be empty"
-msgstr "Disk bude prázdny"
-
-# GtkDialog title
-#: src/disks/ui/gdu-mount-options-dialog.ui:4
-msgid "Mount Options"
-msgstr "Voľby pripojenia"
-
-#: src/disks/ui/gdu-mount-options-dialog.ui:36
-msgid "The system may not work correctly if this entry is modified or removed"
-msgstr "Ak bude tento záznam zmenený alebo odstránený, systém nemusí správne fungovať"
-
-# GtkLabel label
-#: src/disks/ui/gdu-mount-options-dialog.ui:47
-msgid "_Automatic Mount Options"
-msgstr "_Automatické voľby pripojenia"
-
-#: src/disks/ui/gdu-mount-options-dialog.ui:56
-msgid "General"
-msgstr "Všeobecné"
-
-# GtkCheckButton label
-#: src/disks/ui/gdu-mount-options-dialog.ui:60
-msgid "_Mount at Startup"
-msgstr "_Pripojiť po spustení"
-
-#: src/disks/ui/gdu-mount-options-dialog.ui:67
-msgid "_Show in Files"
-msgstr "Zobraziť v aplikácii _Súbory"
-
-# GtkCheckButton label
-#: src/disks/ui/gdu-mount-options-dialog.ui:74
-msgid "_Require Authorization"
-msgstr "P_ožadovať overenie totožnosti"
-
-#: src/disks/ui/gdu-mount-options-dialog.ui:83
-msgid "Appearance"
-msgstr "Vzhľad"
-
-# GtkLabel label
-#: src/disks/ui/gdu-mount-options-dialog.ui:87
-msgid "D_isplay Name"
-msgstr "Zobraz_ovaný názov"
-
-#: src/disks/ui/gdu-mount-options-dialog.ui:94
-msgid "C_olor Icon"
-msgstr "_Farba ikony"
-
-# GtkLabel label
-#: src/disks/ui/gdu-mount-options-dialog.ui:101
-msgid "S_ymbolic Icon"
-msgstr "S_ymbolická ikona"
-
-# GtkDialog title
-#: src/disks/ui/gdu-mount-options-dialog.ui:110
-msgid "Technical Options"
-msgstr "Technické voľby"
-
-#: src/disks/ui/gdu-mount-options-dialog.ui:114
-msgid "_fstab Options"
-msgstr "Voľby tabuľky _fstab"
-
-# GtkLabel label
-#: src/disks/ui/gdu-mount-options-dialog.ui:124
-msgid "Mount _Point"
-msgstr "Prípojný _bod"
-
-# GtkLabel label
-#: src/disks/ui/gdu-mount-options-dialog.ui:134
-msgid "Filesystem _Type"
-msgstr "_Typ súborového systému"
-
-# GtkLabel label
-#: src/disks/ui/gdu-mount-options-dialog.ui:149
-msgid "Ide_ntify As"
-msgstr "I_dentifikovať ako"
-
-#: src/disks/ui/gdu-mount-options-dialog.ui:161
-msgid "R_estore Default Settings"
-msgstr "O_bnoviť predvolené nastavenia"
-
-# GtkLabel label
-#: src/disks/ui/gdu-new-disk-image-dialog.ui:70
-msgid "_Size"
-msgstr "Veľ_kosť"
-
-# dialog title
-#: src/disks/ui/gdu-resize-volume-dialog.ui:4
-msgid "Resize Volume"
-msgstr "Zmena veľkosti zväzku"
-
-# button
-#: src/disks/ui/gdu-resize-volume-dialog.ui:20
-msgid "_Resize"
-msgstr "_Zmeniť veľkosť"
-
-#: src/disks/ui/gdu-resize-volume-dialog.ui:36
-msgid "Resizing a filesystem can result in data loss. It is recommended to backup any data before continuing."
-msgstr "Zmena veľkosti súborového systému môže spôsobiť stratu údajov. Pred pokračovaním sa odporúča zálohovať všetky údaje."
-
-#: src/disks/ui/gdu-resize-volume-dialog.ui:57
-msgid "Available Space"
-msgstr "Dostupný priestor"
-
-# GtkLabel label
-#: src/disks/ui/gdu-resize-volume-dialog.ui:85
-msgid "_New Size"
-msgstr "_Nová veľkosť"
-
-#: src/disks/ui/gdu-resize-volume-dialog.ui:92
-msgid "_Free After Resize"
-msgstr "_Voľné po zmene veľkosti"
-
-#: src/disks/ui/gdu-resize-volume-dialog.ui:109
-msgid "_Units"
-msgstr "_Jednotky"
-
-# button
-#: src/disks/ui/gdu-restore-disk-image-dialog.ui:22
-msgid "_Restore…"
-msgstr "_Obnoviť…"
-
-# GtkLabel label
-#: src/disks/ui/gdu-restore-disk-image-dialog.ui:48
-msgid "Image"
-msgstr "Obraz"
-
-# tooltip
-#: src/disks/ui/gdu-restore-disk-image-dialog.ui:55
-msgid "Select Image"
-msgstr "Vyberie obraz"
-
-# GtkLabel label
-#: src/disks/ui/gdu-restore-disk-image-dialog.ui:68
-msgid "Image Size"
-msgstr "Veľkosť obrazu"
-
-# GtkLabel label
-#: src/disks/ui/gdu-restore-disk-image-dialog.ui:77
-msgid "Destination"
-msgstr "Cieľ"
-
-#: src/disks/ui/gdu-take-ownership-dialog.ui:4
-msgid "Take Ownership?"
-msgstr "Prevziať vlastníctvo?"
-
-# GtkComboBoxText item
-#: src/disks/ui/gdu-take-ownership-dialog.ui:11
-msgid "_Recursive Mode"
-msgstr "_Rekurzívny režim"
-
-#: src/disks/ui/gdu-take-ownership-dialog.ui:37
-msgid "_Take Ownership"
-msgstr "_Prevziať vlastníctvo"
-
-#: src/disks/ui/gdu-take-ownership-dialog.ui:50
-msgid "Recursive mode changes the ownership of subdirectories and files. This can cause problems if files are owned by other users."
-msgstr "Rekurzívny režim zmení vlastníctvo podadresárov a súborov. To môže spôsobiť problémy, ak sú súbory vlastnené inými používateľmi."
-
-# dialog title
-#: src/disks/ui/gdu-unlock-dialog.ui:4
-msgid "Unlock Volume"
-msgstr "Odomknutie zväzku"
-
-# GtkButton label
-#: src/disks/ui/gdu-unlock-dialog.ui:20
-msgid "_Unlock"
-msgstr "Odo_mknúť"
-
-#: src/disks/ui/gdu-unlock-dialog.ui:36
-msgid "The encryption passphrase was retrieved from the keyring"
-msgstr "Heslo pre šifrovanie bolo získané zo zväzku kľúčov"
-
-#: src/disks/ui/gdu-unlock-dialog.ui:41
-msgid "This volume might be a VeraCrypt volume as it contains random data."
-msgstr "Tento zväzok môže byť zväzkom VeraCrypt, pretože obsahuje náhodné údaje."
-
-#: src/disks/ui/gdu-unlock-dialog.ui:48
-msgid "Security Credentials"
-msgstr "Bezpečnostné poverenia"
-
-#: src/disks/ui/gdu-unlock-dialog.ui:71
-msgid "Keyfiles"
-msgstr "Kľúčové súbory"
-
-# tooltip
-#: src/disks/ui/gdu-unlock-dialog.ui:79
-msgid "Select Keyfiles"
-msgstr "Vyberie kľúčové súbory"
-
-#: src/disks/ui/gdu-unlock-dialog.ui:97
-msgid "Volume Configuration"
-msgstr "Konfigurácia zväzku"
-
-#: src/disks/ui/gdu-unlock-dialog.ui:103
-msgid "Hidden"
-msgstr "Skrytý"
-
-# tooltip
-#: src/disks/ui/gdu-unlock-dialog.ui:117
-msgid "Instead of unlocking this volume, attempt to unlock a secondary volume hidden inside."
-msgstr "Pokúsi sa odomknúť vedľajší skrytý zväzok vo vnútri, namiesto odomknutia tohoto zväzku."
-
-#: src/disks/ui/gdu-unlock-dialog.ui:144
-msgid "Windows System"
-msgstr "Systém Windows"
-
-# tooltip
-#: src/disks/ui/gdu-unlock-dialog.ui:158
-msgid "Unlock an encrypted Windows system partition or drive."
-msgstr "Odomkne zašifrovaný oddiel alebo jednotku systému Windows."
-
-#: src/disks/ui/gdu-window.ui:33
-msgid "Main Menu"
-msgstr "Hlavná ponuka"
-
-# tooltip
-#: src/disks/ui/gdu-window.ui:71
-msgid "Show Sidebar"
-msgstr "Zobrazí bočný panel"
-
-#: src/disks/ui/gdu-window.ui:84
-msgid "No Device Selected"
-msgstr "Nie je vybrané žiadne zariadenie"
-
-# GtkMenuItem label
-#: src/disks/ui/gdu-window.ui:113
-msgid "_New Disk Image…"
-msgstr "_Nový obraz disku…"
-
-#: src/disks/ui/gdu-window.ui:117
-msgid "_Attach Disk Image…"
-msgstr "Pričleniť o_braz disku…"
-
-#: src/disks/ui/gdu-window.ui:124
-msgid "_Keyboard Shortcuts"
-msgstr "Klávesové _skratky"
-
-#: src/disks/ui/gdu-window.ui:128
-msgid "_Help"
-msgstr "_Pomocník"
-
-#: src/disks/ui/gdu-window.ui:131
-msgid "_About Disks"
-msgstr "O aplikácii Disky"
-
-#: src/disks/ui/gdu-window.ui:138
-msgid "Set up _read-only loop device"
-msgstr "Nastaviť zariadenie slučky _iba na čítanie"
-
-#: src/disks/ui/shortcuts-dialog.ui:6
-msgctxt "shortcuts dialog"
-msgid "General"
-msgstr "Všeobecné"
-
-#: src/disks/ui/shortcuts-dialog.ui:9
-msgctxt "shortcuts dialog"
-msgid "Help"
-msgstr "Pomocník"
-
-#: src/disks/ui/shortcuts-dialog.ui:15
-msgctxt "shortcuts dialog"
-msgid "Open the application menu"
-msgstr "Otvorenie ponuky aplikácie"
-
-#: src/disks/ui/shortcuts-dialog.ui:21
-msgctxt "shortcuts dialog"
-msgid "Keyboard shortcuts"
-msgstr "Klávesové skratky"
-
-#: src/disks/ui/shortcuts-dialog.ui:27
-msgctxt "shortcuts dialog"
-msgid "Quit"
-msgstr "Ukončenie"
-
-# dektop entry name
-#: src/disks/ui/shortcuts-dialog.ui:35
-msgctxt "shortcuts dialog"
-msgid "Disks"
-msgstr "Disky"
-
-# GtkDialog title
-#: src/disks/ui/shortcuts-dialog.ui:38
-msgctxt "shortcuts dialog"
-msgid "Create a new empty disk image"
-msgstr "Vytvorenie nového prázdneho obrazu disku"
-
-#: src/disks/ui/shortcuts-dialog.ui:44
-msgctxt "shortcuts dialog"
-msgid "Attach an existing disk image"
-msgstr "Pričlenenie existujúceho obrazu disku"
-
-#: src/disks/ui/shortcuts-dialog.ui:50
-msgctxt "shortcuts dialog"
-msgid "Unselect current disk"
-msgstr "Zrušenie výberu aktuálneho disku"
-
-#: src/disks/ui/shortcuts-dialog.ui:58
-msgctxt "shortcuts dialog"
-msgid "Drive"
-msgstr "Jednotka"
-
-#: src/disks/ui/shortcuts-dialog.ui:61
-msgctxt "shortcuts dialog"
-msgid "Open the drive menu"
-msgstr "Otvorenie ponuky jednotky"
-
-# cmd desc
-#: src/disks/ui/shortcuts-dialog.ui:67
-msgctxt "shortcuts dialog"
-msgid "Format the drive"
-msgstr "Formátovanie jednotky"
-
-# cmd desc
-#: src/disks/ui/shortcuts-dialog.ui:73
-msgctxt "shortcuts dialog"
-msgid "Restore an image to the disk"
-msgstr "Obnovenie obrazu na disk"
-
-#: src/disks/ui/shortcuts-dialog.ui:79
-msgctxt "shortcuts dialog"
-msgid "SMART data"
-msgstr "Údaje SMART"
-
-# GtkDialog title
-#: src/disks/ui/shortcuts-dialog.ui:85
-msgctxt "shortcuts dialog"
-msgid "Drive settings"
-msgstr "Nastavenia jednotky"
-
-# GtkLabel label
-#: src/disks/ui/shortcuts-dialog.ui:93
-msgctxt "shortcuts dialog"
-msgid "Partition"
-msgstr "Oddiel"
-
-#: src/disks/ui/shortcuts-dialog.ui:96
-msgctxt "shortcuts dialog"
-msgid "Open the volume menu"
-msgstr "Otvorenie ponuky zväzku"
-
-# cmd desc
-#: src/disks/ui/shortcuts-dialog.ui:102
-msgctxt "shortcuts dialog"
-msgid "Format the selected volume"
-msgstr "Naformátovanie vybraného zväzku"
-
-#: src/libgdu/gduutils.c:98 src/libgdu/gduutils.rs:80
+#: src/libgdu/gduutils.c:91 src/libgdu/gduutils.rs:80
 msgid "All Files"
 msgstr "Všetky súbory"
 
-#: src/libgdu/gduutils.c:103 src/libgdu/gduutils.rs:86
+#: src/libgdu/gduutils.c:96
 msgid "Disk Images (*.img, *.img.xz, *.iso)"
 msgstr "Obrazy diskov (*.img, *.img.xz, *.iso)"
 
-#: src/libgdu/gduutils.c:105
+#: src/libgdu/gduutils.c:98
 msgid "Disk Images (*.img, *.iso)"
 msgstr "Obrazy diskov (*.img, *.iso)"
 
 #. Translators: Used for number of years
-#: src/libgdu/gduutils.c:371 src/libgdu/gduutils.rs:256
+#: src/libgdu/gduutils.c:309 src/libgdu/gduutils.rs:256
 #, c-format
 msgid "%d year"
 msgid_plural "%d years"
@@ -3201,7 +2196,7 @@ msgstr[1] "%d rok"
 msgstr[2] "%d roky"
 
 #. Translators: Used for number of months
-#: src/libgdu/gduutils.c:378 src/libgdu/gduutils.rs:261
+#: src/libgdu/gduutils.c:316 src/libgdu/gduutils.rs:261
 #, c-format
 msgid "%d month"
 msgid_plural "%d months"
@@ -3210,7 +2205,7 @@ msgstr[1] "%d mesiac"
 msgstr[2] "%d mesiace"
 
 #. Translators: Used for number of days
-#: src/libgdu/gduutils.c:385 src/libgdu/gduutils.rs:266
+#: src/libgdu/gduutils.c:323 src/libgdu/gduutils.rs:266
 #, c-format
 msgid "%d day"
 msgid_plural "%d days"
@@ -3219,7 +2214,7 @@ msgstr[1] "%d deň"
 msgstr[2] "%d dni"
 
 #. Translators: Used for number of hours
-#: src/libgdu/gduutils.c:392 src/libgdu/gduutils.rs:271
+#: src/libgdu/gduutils.c:330 src/libgdu/gduutils.rs:271
 #, c-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -3228,7 +2223,7 @@ msgstr[1] "%d hodina"
 msgstr[2] "%d hodiny"
 
 #. Translators: Used for number of minutes
-#: src/libgdu/gduutils.c:399 src/libgdu/gduutils.rs:276
+#: src/libgdu/gduutils.c:337 src/libgdu/gduutils.rs:276
 #, c-format
 msgid "%d minute"
 msgid_plural "%d minutes"
@@ -3237,7 +2232,7 @@ msgstr[1] "%d minúta"
 msgstr[2] "%d minúty"
 
 #. Translators: Used for number of seconds
-#: src/libgdu/gduutils.c:406 src/libgdu/gduutils.rs:281
+#: src/libgdu/gduutils.c:344 src/libgdu/gduutils.rs:281
 #, c-format
 msgid "%d second"
 msgid_plural "%d seconds"
@@ -3246,7 +2241,7 @@ msgstr[1] "%d sekunda"
 msgstr[2] "%d sekundy"
 
 #. Translators: Used for number of milli-seconds
-#: src/libgdu/gduutils.c:413 src/libgdu/gduutils.rs:288
+#: src/libgdu/gduutils.c:351 src/libgdu/gduutils.rs:288
 #, c-format
 msgid "%d milli-second"
 msgid_plural "%d milli-seconds"
@@ -3254,128 +2249,1384 @@ msgstr[0] "%d milisekúnd"
 msgstr[1] "%d milisekunda"
 msgstr[2] "%d milisekundy"
 
-#. Translators: Used for duration greater than one year. First %s is number of years, second %s is months, third %s is days
-#: src/libgdu/gduutils.c:477
+#. Translators: Used for duration greater than one year. First %s is number of years, second %s is months, third
+#. * %s is days
+#: src/libgdu/gduutils.c:414 src/libgdu/gduutils.rs:339
 #, c-format
 msgctxt "duration-year-to-inf"
 msgid "%s, %s and %s"
 msgstr "%s, %s a %s"
 
-#. Translators: Used for durations less than one year but greater than one month. First %s is number of months, second %s is days
-#: src/libgdu/gduutils.c:482
+#. Translators: Used for durations less than one year but greater than one month. First %s is number of months,
+#. * second %s is days
+#: src/libgdu/gduutils.c:418 src/libgdu/gduutils.rs:346
 #, c-format
 msgctxt "duration-months-to-year"
 msgid "%s and %s"
 msgstr "%s a %s"
 
+#. Translators: Used for durations less than one month but greater than one day. First %s is number of days,
+#. * second %s is hours
 #. Translators: Used for durations less than one month but greater than one day. First %s is number of days, second %s is hours
-#: src/libgdu/gduutils.c:487
+#: src/libgdu/gduutils.c:422 src/libgdu/gduutils.rs:351
 #, c-format
 msgctxt "duration-day-to-month"
 msgid "%s and %s"
 msgstr "%s a %s"
 
-#. Translators: Used for durations less than one day but greater than one hour. First %s is number of hours, second %s is minutes
-#: src/libgdu/gduutils.c:492
+#. Translators: Used for durations less than one day but greater than one hour. First %s is number of hours,
+#. * second %s is minutes
+#: src/libgdu/gduutils.c:426 src/libgdu/gduutils.rs:356
 #, c-format
 msgctxt "duration-hour-to-day"
 msgid "%s and %s"
 msgstr "%s a %s"
 
-#. Translators: Used for durations less than one hour but greater than one minute. First %s is number of minutes, second %s is seconds
-#: src/libgdu/gduutils.c:503
+#. Translators: Used for durations less than one hour but greater than one minute. First %s is number of
+#. * minutes, second %s is seconds
+#: src/libgdu/gduutils.c:433 src/libgdu/gduutils.rs:366
 #, c-format
 msgctxt "duration-minute-to-hour"
 msgid "%s and %s"
 msgstr "%s a %s"
 
-#: src/libgdu/gduutils.c:512 src/libgdu/gduutils.rs:375
+#: src/libgdu/gduutils.c:438 src/libgdu/gduutils.rs:375
 msgctxt "duration"
 msgid "Less than a minute"
 msgstr "Menej ako minúta"
 
+#. Translators: Used for durations less than one minute byte greater than one second. First %s is number of
+#. * seconds
 #. Translators: Used for durations less than one minute byte greater than one second. First %s is number of seconds
-#: src/libgdu/gduutils.c:517
+#: src/libgdu/gduutils.c:442 src/libgdu/gduutils.rs:378
 #, c-format
 msgctxt "duration-second-to-minute"
 msgid "%s"
 msgstr "%s"
 
 #. Translators: Used for durations less than one second. First %s is number of milli-seconds
-#: src/libgdu/gduutils.c:523
+#: src/libgdu/gduutils.c:446 src/libgdu/gduutils.rs:382
 #, c-format
 msgctxt "duration-zero-to-second"
 msgid "%s"
 msgstr "%s"
 
-#: src/libgdu/gduutils.c:652 src/libgdu/gduutils.rs:442
+#: src/libgdu/gduutils.c:552 src/libgdu/gduutils.rs:442
 msgid "_Close"
 msgstr "_Zavrieť"
 
-#: src/libgdu/gduutils.c:1316 src/libgdu/gduutils.rs:910
+#: src/libgdu/gduutils.c:1112 src/libgdu/gduutils.rs:910
 msgid "Error unmounting filesystem"
 msgstr "Chyba pri odpájaní súborového systému"
 
-#: src/libgdu/gduutils.c:1348 src/libgdu/gduutils.rs:916
+#: src/libgdu/gduutils.c:1136 src/libgdu/gduutils.rs:916
 msgid "Error locking device"
 msgstr "Chyba pri zamykaní zariadenia"
 
-#: src/libgdu/gduutils.c:1369 src/libgdu/gduutils.rs:897
+#: src/libgdu/gduutils.c:1149 src/libgdu/gduutils.rs:897
 msgid "Error disabling autoclear for loop device"
 msgstr "Chyba pri zakázaní príznaku autoclear pre zariadenie slučky"
 
-#: src/libgdu/gduutils.rs:338
-msgid "duration-year-to-inf"
-msgstr ""
-
-#: src/libgdu/gduutils.rs:345
-msgid "duration-months-to-year"
-msgstr ""
-
-#. Translators: Used for durations less than one month but greater than one day. First %s is number of days, second %s is hours
-#: src/libgdu/gduutils.rs:351
-msgid "duration-day-to-month"
-msgstr ""
-
-#: src/libgdu/gduutils.rs:355
-msgid "duration-hour-to-day"
-msgstr ""
-
-#: src/libgdu/gduutils.rs:365
-msgid "duration-minute-to-hour"
-msgstr ""
-
-#. Translators: Used for durations less than one minute byte greater than one second. First %s is number of seconds
-#: src/libgdu/gduutils.rs:378
-msgid "duration-second-to-minute"
-msgstr ""
-
-#. Translators: Used for durations less than one second. First %s is number of milli-seconds
-#: src/libgdu/gduutils.rs:382
-msgid "duration-zero-to-second"
-msgstr ""
+#: src/libgdu/gduutils.rs:549 src/resources/ui/gdu-encryption-options-dialog.blp:16 src/resources/ui/gdu-job-row.blp:32
+msgid "Cancel"
+msgstr "Zrušiť"
 
 #: src/libgdu/gduutils.rs:883
 msgid "Failed to find filesystem"
 msgstr "Zlyhalo nájdenie súborového systému"
 
 #. Translators: This is used as the title of the SMART failure notification
-#: src/notify/gdusdmonitor.c:356
+#: src/notify/gdusdmonitor.c:286
 msgctxt "notify-smart"
 msgid "Hard Disk Problems Detected"
 msgstr "Zistili sa problémy s pevným diskom"
 
 #. Translators: This is used as the text of the SMART failure notification
-#: src/notify/gdusdmonitor.c:358
+#: src/notify/gdusdmonitor.c:288
 msgctxt "notify-smart"
 msgid "A hard disk is likely to fail soon."
 msgstr "Pevný disk pravdepodobne čoskoro zlyhá."
 
 #. Translators: Text for button in SMART failure notification
-#: src/notify/gdusdmonitor.c:362
+#: src/notify/gdusdmonitor.c:291
 msgctxt "notify-smart"
 msgid "Examine"
 msgstr "Preskúmať"
+
+# GtkDialog title
+#: src/resources/ui/erase-multiple-disks-dialog.ui:7
+msgid "Erase Multiple Disks"
+msgstr "Vymazanie viacerých diskov"
+
+# GtkButton label
+#: src/resources/ui/erase-multiple-disks-dialog.ui:31
+msgid "_Erase…"
+msgstr "_Vymazať…"
+
+# GtkLabel label
+#: src/resources/ui/erase-multiple-disks-dialog.ui:52
+msgid "Erase _Type"
+msgstr "_Typ vymazania"
+
+# GtkDialog title
+#: src/resources/ui/gdu-ata-smart-dialog.ui:4
+msgid "SMART Data & Self-Tests"
+msgstr "Údaje SMART a samokontroly"
+
+# GtkLabel label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:30
+msgid "Powered On"
+msgstr "V prevádzke"
+
+# GtkLabel label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:55
+msgid "Updated"
+msgstr "Aktualizované"
+
+# GtkLabel label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:105
+msgid "Self-test Result"
+msgstr "Výsledky samokontroly"
+
+# GtkLabel label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:118
+msgid "Self-assessment"
+msgstr "Samozhodnotenie"
+
+# GtkLabel label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:131
+msgid "Overall Assessment"
+msgstr "Celkové zhodnotenie"
+
+# tooltip
+#: src/resources/ui/gdu-ata-smart-dialog.ui:181
+msgid "Click to toggle whether SMART is enabled for the hard disk"
+msgstr "Kliknutím povolíte alebo zakážete systém SMART pevného disku"
+
+# GtkLabel label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:190
+msgid "SMART _Attributes"
+msgstr "_Atribúty SMART"
+
+# GtkButton label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:232
+msgid "_Start Self-test"
+msgstr "Spustiť _samokontrolu"
+
+#: src/resources/ui/gdu-ata-smart-dialog.ui:233
+msgid "Click to start a SMART self-test"
+msgstr "Kliknutím spustíte samokontrolu systému SMART"
+
+# GtkButton label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:242
+msgid "_Stop Self-test"
+msgstr "_Zastaviť samokontrolu"
+
+# tooltip
+#: src/resources/ui/gdu-ata-smart-dialog.ui:243
+msgid "Click to stop the SMART self-test currently in progress"
+msgstr "Kliknutím zastavíte práve prebiehajúcu samokontrolu systému SMART"
+
+#: src/resources/ui/gdu-ata-smart-dialog.ui:249
+msgid "Refresh"
+msgstr "Obnoviť"
+
+# tooltip
+#: src/resources/ui/gdu-ata-smart-dialog.ui:250
+msgid "Click to force re-reading SMART data from the hard disk"
+msgstr "Kliknutím vynútite znovunačítanie údajov systému SMART z pevného disku"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:263
+msgid "_Short"
+msgstr "_Krátky"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:267
+msgid "_Extended"
+msgstr "_Rozšírený"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-ata-smart-dialog.ui:271
+msgid "_Conveyance"
+msgstr "Po _preprave"
+
+#: src/resources/ui/gdu-attach-disk-image-dialog.blp:6
+#| msgid "_Attach Disk Image…"
+msgid "Attach Disk Image"
+msgstr "Pričleniť obraz disku"
+
+#: src/resources/ui/gdu-attach-disk-image-dialog.blp:23
+msgid "_Attach"
+msgstr "_Pričleniť"
+
+#: src/resources/ui/gdu-attach-disk-image-dialog.blp:37
+#| msgid "_Delete Disk Image File"
+msgid "_Disk Image File"
+msgstr "_Súbor obrazu disku"
+
+# window title
+#: src/resources/ui/gdu-attach-disk-image-dialog.blp:44
+#| msgid "Select a Disk Image to Attach"
+msgid "Select a Disk Image"
+msgstr "Vyberte obraz disku"
+
+# GtkCheckButton label
+#: src/resources/ui/gdu-attach-disk-image-dialog.blp:60
+#| msgid "%s (Read-Only)"
+msgid "_Read-Only"
+msgstr "_Iba na čítanie"
+
+# GtkDialog title
+#: src/resources/ui/gdu-benchmark-dialog.blp:5 src/resources/ui/gdu-benchmark-dialog.blp:40
+msgid "Benchmark"
+msgstr "Skúška výkonu"
+
+# GtkButton label
+#: src/resources/ui/gdu-benchmark-dialog.blp:29
+msgid "_Start…"
+msgstr "Spustiť…"
+
+#: src/resources/ui/gdu-benchmark-dialog.blp:52
+msgid "Benchmarking measures the transfer rate for different areas of the disk. It also measures seek times from one area to another."
+msgstr "Skúška výkonu zmeria prenosovú rýchlosť na rôznych oblastiach disku. Tiež zmeria časy presúvania z jednej oblasti na inú."
+
+#: src/resources/ui/gdu-benchmark-dialog.blp:57
+msgid "Transfer S_amples"
+msgstr "_Prenosové vzorky"
+
+#: src/resources/ui/gdu-benchmark-dialog.blp:70
+msgid "Transfer Sample S_ize"
+msgstr "Veľ_kosť prenosovej vzorky"
+
+# GtkLabel label
+#: src/resources/ui/gdu-benchmark-dialog.blp:84
+msgid "_Access Time Samples"
+msgstr "Vzorky _prístupovej doby"
+
+# GtkButton label
+#: src/resources/ui/gdu-benchmark-dialog.blp:99
+msgid "_Write Benchmark"
+msgstr "Skúšk_a výkonu pre zápis"
+
+#: src/resources/ui/gdu-benchmark-dialog.blp:101
+msgid "Data should be backed up before using this feature"
+msgstr "Údaje by mali byť zálohované pred použitím tejto funkcie"
+
+# GtkLabel label
+#: src/resources/ui/gdu-benchmark-dialog.blp:117
+msgid "Sample Size"
+msgstr "Veľkosť vzorky"
+
+# GtkLabel label
+#: src/resources/ui/gdu-benchmark-dialog.blp:126
+msgid "Average Read Rate"
+msgstr "Priemerná rýchlosť čítania"
+
+# GtkLabel label
+#: src/resources/ui/gdu-benchmark-dialog.blp:136
+msgid "Average Write Rate"
+msgstr "Priemerná rýchlosť zápisu"
+
+# GtkLabel label
+#: src/resources/ui/gdu-benchmark-dialog.blp:146
+msgid "Average Access Time"
+msgstr "Priemerná doba prístupu"
+
+# tooltip
+#: src/resources/ui/gdu-block-row.blp:58
+msgid "Partition Options"
+msgstr "Voľby oddielu"
+
+# GtkLabel label
+#: src/resources/ui/gdu-block-row.blp:71 src/resources/ui/gdu-drive-view.blp:93
+msgid "Size"
+msgstr "Veľkosť"
+
+# GtkLabel label
+#: src/resources/ui/gdu-block-row.blp:80
+msgid "Device ID"
+msgstr "ID zariadenia"
+
+#: src/resources/ui/gdu-block-row.blp:89
+msgid "UUID"
+msgstr "UUID"
+
+# GtkLabel label
+#: src/resources/ui/gdu-block-row.blp:98
+msgid "Partition Type"
+msgstr "Typ oddielu"
+
+#: src/resources/ui/gdu-block-row.blp:109
+msgid "Resize…"
+msgstr "Zmeniť veľkosť…"
+
+#: src/resources/ui/gdu-block-row.blp:112
+msgid "Edit"
+msgstr "Upraviť"
+
+# GtkLabel label
+#. Translators: TRANSLATORS: this should be phrased as a noun.
+#: src/resources/ui/gdu-block-row.blp:115
+msgid "Partition…"
+msgstr "Oddiel…"
+
+#: src/resources/ui/gdu-block-row.blp:116
+msgid "Filesystem…"
+msgstr "Súborový systém…"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-block-row.blp:117
+msgid "Change Passphrase…"
+msgstr "Zmeniť heslo…"
+
+# GtkDialog title
+#: src/resources/ui/gdu-block-row.blp:118
+msgid "Mount Options…"
+msgstr "Voľby pripojenia…"
+
+# GtkDialog title
+#: src/resources/ui/gdu-block-row.blp:119
+msgid "Encryption Options…"
+msgstr "Voľby šifrovania…"
+
+#: src/resources/ui/gdu-block-row.blp:120
+msgid "Take Ownership…"
+msgstr "Prevziať vlastníctvo…"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-block-row.blp:123
+msgid "Format Partition…"
+msgstr "Formátovať oddiel…"
+
+# button
+#: src/resources/ui/gdu-block-row.blp:124
+msgid "Delete…"
+msgstr "Odstrániť…"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-block-row.blp:128
+msgid "Check Filesystem…"
+msgstr "Skontrolovať súborový systém…"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-block-row.blp:129
+msgid "Repair Filesystem…"
+msgstr "Opraviť súborový systém…"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-block-row.blp:130
+msgid "Benchmark Partition…"
+msgstr "Vyskúšať výkon oddielu…"
+
+#: src/resources/ui/gdu-block-row.blp:134
+msgid "Create Partition Image…"
+msgstr "Vytvoriť obraz oddielu…"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-block-row.blp:135
+msgid "Restore Partition Image…"
+msgstr "Obnoviť obraz oddielu…"
+
+# GtkDialog title
+#: src/resources/ui/gdu-change-passphrase-dialog.blp:5 src/resources/ui/gdu-change-passphrase-dialog.blp:23
+msgid "Change Passphrase"
+msgstr "Zmena hesla"
+
+# GtkButton label
+#: src/resources/ui/gdu-change-passphrase-dialog.blp:30 src/resources/ui/gdu-edit-filesystem-dialog.blp:22
+msgid "Ch_ange"
+msgstr "Z_meniť"
+
+#: src/resources/ui/gdu-change-passphrase-dialog.blp:44
+msgid "Changing the passphrase for this device will also update the passphrase referenced by the <i>/etc/crypttab</i> file"
+msgstr "Zmena hesla pre toto zariadenie, aktualizuje aj heslo, na ktoré odkazuje súbor <i>/etc/crypttab</i>"
+
+#: src/resources/ui/gdu-change-passphrase-dialog.blp:52
+msgid "C_urrent Password"
+msgstr "Akt_uálne heslo"
+
+# GtkLabel label
+#: src/resources/ui/gdu-change-passphrase-dialog.blp:58
+msgid "_New Password"
+msgstr "_Nové heslo"
+
+# GtkLabel label
+#: src/resources/ui/gdu-change-passphrase-dialog.blp:64
+msgid "C_onfirm Password"
+msgstr "_Potvrdenie hesla"
+
+#: src/resources/ui/gdu-create-confirm-page.blp:10
+msgid "Warning: All the data on the volume will be lost"
+msgstr "Upozornenie: Všetky údaje na zväzku budú stratené"
+
+#: src/resources/ui/gdu-create-confirm-page.blp:15
+msgid "Confirm the details of the current volume before proceeding."
+msgstr "Pred pokračovaním potvrďte podrobnosti o aktuálnom zväzku."
+
+# GtkLabel label
+#: src/resources/ui/gdu-create-confirm-page.blp:22
+msgid "Device"
+msgstr "Zariadenie"
+
+# GtkLabel label
+#: src/resources/ui/gdu-create-confirm-page.blp:30
+msgid "Volume"
+msgstr "Zväzok"
+
+#: src/resources/ui/gdu-create-confirm-page.blp:38
+msgid "Used"
+msgstr "Použité"
+
+# GtkLabel label
+#: src/resources/ui/gdu-create-confirm-page.blp:47 src/resources/ui/gdu-create-disk-image-dialog.blp:41
+#: src/resources/ui/gdu-new-disk-image-dialog.blp:42
+msgid "Location"
+msgstr "Umiestnenie"
+
+# GtkButton label
+#: src/resources/ui/gdu-create-disk-image-dialog.blp:23 src/resources/ui/gdu-new-disk-image-dialog.blp:23
+msgid "C_reate"
+msgstr "Vy_tvoriť"
+
+# GtkLabel label
+#: src/resources/ui/gdu-create-disk-image-dialog.blp:36 src/resources/ui/gdu-edit-partition-dialog.blp:43
+#: src/resources/ui/gdu-new-disk-image-dialog.blp:36
+msgid "_Name"
+msgstr "_Názov"
+
+# tooltip
+#: src/resources/ui/gdu-create-disk-image-dialog.blp:45 src/resources/ui/gdu-new-disk-image-dialog.blp:46
+msgid "Select Location"
+msgstr "Vyberie umiestnenie"
+
+# GtkLabel label
+#: src/resources/ui/gdu-create-disk-image-dialog.blp:61
+msgid "Source"
+msgstr "Zdroj"
+
+# GtkLabel label
+#: src/resources/ui/gdu-create-filesystem-page.blp:10
+msgid "_Volume Name"
+msgstr "Názov _zväzku"
+
+# list store item
+#: src/resources/ui/gdu-create-filesystem-page.blp:18 src/resources/ui/gdu-format-disk-dialog.blp:40
+msgid "_Overwrite Existing Data"
+msgstr "_Prepísať existujúce údaje"
+
+#: src/resources/ui/gdu-create-filesystem-page.blp:24 src/resources/ui/gdu-edit-partition-dialog.blp:66
+#: src/resources/ui/gdu-edit-partition-dialog.blp:105 src/resources/ui/gdu-edit-partition-dialog.blp:144
+#: src/resources/ui/gdu-format-disk-dialog.blp:46 src/resources/ui/gdu-take-ownership-dialog.blp:18
+#: src/resources/ui/gdu-unlock-dialog.blp:90 src/resources/ui/gdu-unlock-dialog.blp:129
+msgid "More Information"
+msgstr "Viac informácií"
+
+#: src/resources/ui/gdu-create-filesystem-page.blp:35 src/resources/ui/gdu-format-disk-dialog.blp:57
+msgid "Ensures that existing data cannot be recovered. This option slows down formatting."
+msgstr "Zaistí, že existujúce dáta nebude možné obnoviť. Táto voľba spomalí formátovanie."
+
+#: src/resources/ui/gdu-create-filesystem-page.blp:59
+msgid "For use only with Linux systems"
+msgstr "Iba pre použitie so systémami Linux"
+
+#: src/resources/ui/gdu-create-filesystem-page.blp:72
+msgid "For use with Windows"
+msgstr "Pre použitie so systémom Windows"
+
+# list store item - combobox výber súborového systému
+#: src/resources/ui/gdu-create-filesystem-page.blp:85
+msgid "For use with all systems and devices"
+msgstr "Pre použitie so všetkými systémami a zariadeniami"
+
+#: src/resources/ui/gdu-create-filesystem-page.blp:111
+msgid "_Password Protect Volume"
+msgstr "_Heslom chránený zväzok"
+
+#: src/resources/ui/gdu-create-filesystem-page.blp:112 src/resources/ui/gdu-create-other-page.blp:13
+msgid "Encrypts the volume using LUKS"
+msgstr "Zašifruje zväzok pomocou LUKS"
+
+#: src/resources/ui/gdu-create-other-page.blp:12
+msgid "Password Protect Volume"
+msgstr "Heslom chránený zväzok"
+
+# GtkLabel label
+#: src/resources/ui/gdu-create-partition-page.blp:19
+msgid "Partition Size"
+msgstr "Veľkosť oddielu"
+
+#: src/resources/ui/gdu-create-partition-page.blp:32
+msgid "Space following new partition"
+msgstr "Miesto nasledujúce za novým oddielom"
+
+#: src/resources/ui/gdu-create-partition-page.blp:48
+msgid "Extended Partitions can contain Logical Partitions"
+msgstr "Rozšírené oddiely môžu obsahovať logické oddiely"
+
+#: src/resources/ui/gdu-create-partition-page.blp:56 src/resources/ui/gdu-new-disk-image-dialog.blp:78
+msgid "Units"
+msgstr "Jednotky"
+
+# size of partition, GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:61 src/resources/ui/gdu-new-disk-image-dialog.blp:83
+#: src/resources/ui/gdu-resize-volume-dialog.blp:104
+msgid "bytes"
+msgstr "bajtov"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:62 src/resources/ui/gdu-new-disk-image-dialog.blp:84
+#: src/resources/ui/gdu-resize-volume-dialog.blp:105
+msgid "kB"
+msgstr "kB"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:63 src/resources/ui/gdu-new-disk-image-dialog.blp:85
+#: src/resources/ui/gdu-resize-volume-dialog.blp:106
+msgid "MB"
+msgstr "MB"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:64 src/resources/ui/gdu-new-disk-image-dialog.blp:86
+#: src/resources/ui/gdu-resize-volume-dialog.blp:107
+msgid "GB"
+msgstr "GB"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:65 src/resources/ui/gdu-new-disk-image-dialog.blp:87
+#: src/resources/ui/gdu-resize-volume-dialog.blp:108
+msgid "TB"
+msgstr "TB"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:66 src/resources/ui/gdu-new-disk-image-dialog.blp:88
+#: src/resources/ui/gdu-resize-volume-dialog.blp:109
+msgid "PB"
+msgstr "PB"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:67 src/resources/ui/gdu-new-disk-image-dialog.blp:89
+#: src/resources/ui/gdu-resize-volume-dialog.blp:110
+msgid "KiB"
+msgstr "KiB"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:68 src/resources/ui/gdu-new-disk-image-dialog.blp:90
+#: src/resources/ui/gdu-resize-volume-dialog.blp:111
+msgid "MiB"
+msgstr "MiB"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:69 src/resources/ui/gdu-new-disk-image-dialog.blp:91
+#: src/resources/ui/gdu-resize-volume-dialog.blp:112
+msgid "GiB"
+msgstr "GiB"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:70 src/resources/ui/gdu-new-disk-image-dialog.blp:92
+#: src/resources/ui/gdu-resize-volume-dialog.blp:113
+msgid "TiB"
+msgstr "TiB"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-create-partition-page.blp:71 src/resources/ui/gdu-new-disk-image-dialog.blp:93
+#: src/resources/ui/gdu-resize-volume-dialog.blp:114
+msgid "PiB"
+msgstr "PiB"
+
+#: src/resources/ui/gdu-create-password-page.blp:8
+msgid "Data stored in the Volume will only be accessible with the correct password. Be careful not to forget it"
+msgstr "Údaje uložené na zväzku môžu byť sprístupnené iba po zadaní správneho hesla. Buďte opatrný a nezabudnite heslo"
+
+# GtkLabel label
+#: src/resources/ui/gdu-create-password-page.blp:12
+msgid "Password"
+msgstr "Heslo"
+
+# GtkLabel label
+#: src/resources/ui/gdu-create-password-page.blp:17
+msgid "Confirm Password"
+msgstr "Potvrdenie hesla"
+
+# GtkDialog title
+#: src/resources/ui/gdu-create-password-page.blp:23
+msgid "The passwords do not match."
+msgstr "Heslá sa nezhodujú."
+
+# GtkDialog title
+#: src/resources/ui/gdu-disk-settings-dialog.blp:5 src/resources/ui/gdu-disk-settings-dialog.blp:25
+msgid "Drive Settings"
+msgstr "Nastavenia jednotky"
+
+#: src/resources/ui/gdu-disk-settings-dialog.blp:30
+msgid "Sa_ve"
+msgstr "_Uložiť"
+
+# GtkLabel label
+#: src/resources/ui/gdu-disk-settings-dialog.blp:57
+msgid "Apply Standby Timeout Settings"
+msgstr "Použiť nastavenia ča_sového limitu pre pohotovostný režim"
+
+# GtkSwitch tooltip
+#: src/resources/ui/gdu-disk-settings-dialog.blp:69
+msgid "Turn on to configure Standby Timeout at startup and when the disk is connected"
+msgstr "Zapne nastavenia časového limitu pri spustení a tiež pri pripojení disku"
+
+# GtkLabel label
+#: src/resources/ui/gdu-disk-settings-dialog.blp:82
+msgid "Enter Standby After"
+msgstr "Prejsť do pohotovostného režimu po"
+
+# tab
+#: src/resources/ui/gdu-disk-settings-dialog.blp:110
+msgid "_Standby"
+msgstr "_Pohotovostný režim"
+
+# GtkLabel label
+#: src/resources/ui/gdu-disk-settings-dialog.blp:126
+msgid "Apply Advanced Power Management Settings"
+msgstr "Použiť nastavenia pokročilej správy napájania (APM)"
+
+# GtkSwitch tooltip
+#: src/resources/ui/gdu-disk-settings-dialog.blp:138
+msgid "Turn on to configure APM at startup and when the disk is connected"
+msgstr "Zapne nastavenia pokročilej správy napájania pri spustení a tiež pri pripojení disku"
+
+# GtkLabel label
+#: src/resources/ui/gdu-disk-settings-dialog.blp:151
+msgid "APM Level"
+msgstr "Úroveň pokročilej správy napájania"
+
+# GtkLabel label
+#: src/resources/ui/gdu-disk-settings-dialog.blp:179
+msgid ""
+"Aggressive spin-down may wear out the drive faster than anticipated. Please check the “Start/Stop Count” SMART attribute from time to "
+"time"
+msgstr ""
+"Násilné vypínanie disku môže mať za následok rýchlejšie opotrebovanie jednotky. Prosím, čas od času skontrolujte atribút „Počet "
+"zapnutí/vypnutí“ systému SMART"
+
+# tab
+#: src/resources/ui/gdu-disk-settings-dialog.blp:192
+msgid "A_PM"
+msgstr "_Správa spotreby"
+
+# GtkLabel label
+#: src/resources/ui/gdu-disk-settings-dialog.blp:209
+msgid "Apply Automatic Acoustic Management Settings"
+msgstr "Použiť nastavenia automatickej správy hlučnosti (AAM)"
+
+# GtkSwitch tooltip
+#: src/resources/ui/gdu-disk-settings-dialog.blp:221
+msgid "Turn on to configure AAM at startup and when the disk is connected"
+msgstr "Zapne nastavenia automatickej správy hlučnosi pri spustení a tiež pri pripojení disku"
+
+# GtkLabel label
+#: src/resources/ui/gdu-disk-settings-dialog.blp:235
+msgid "Vendor Recommended"
+msgstr "Odporúčané výrobcom"
+
+# GtkLabel label
+#: src/resources/ui/gdu-disk-settings-dialog.blp:249
+msgid "AAM Level"
+msgstr "Úroveň automatickej správy hlučnosti"
+
+# tab
+#: src/resources/ui/gdu-disk-settings-dialog.blp:295
+msgid "_AAM"
+msgstr "_Správa hlučnosti"
+
+# GtkDialog title
+#: src/resources/ui/gdu-disk-settings-dialog.blp:312
+msgid "Apply Write Cache Settings"
+msgstr "Použiť nastavenia vyrovnávacej pamäte pre zápis"
+
+# GtkSwitch tooltip
+#: src/resources/ui/gdu-disk-settings-dialog.blp:324
+msgid "Turn on to configure Write Cache setting at startup and when the disk is connected"
+msgstr "Zapne nastavenia vyrovnávacej pamäte pre zápis pri spustení a tiež pri pripojení disku"
+
+# GtkDialog title
+#: src/resources/ui/gdu-disk-settings-dialog.blp:337
+msgid "S_etting"
+msgstr "_Nastavenie"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-disk-settings-dialog.blp:352
+msgid "Enable Write Cache"
+msgstr "Povoliť vyrovnávaciu pamäť pre zápis"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-disk-settings-dialog.blp:353
+msgid "Disable Write Cache"
+msgstr "Zakázať vyrovnávaciu pamäť pre zápis"
+
+# GtkLabel label
+#: src/resources/ui/gdu-disk-settings-dialog.blp:361
+msgid ""
+"Performance is increased by enabling write caching, but leaves the system susceptible to data loss in the event of a power failure"
+msgstr ""
+"Povolením vyrovnávacej pamäte pre zápis sa zvýši výkon, ale taktiež sa systém stane viac náchylným na stratu údajov pri výpadku "
+"napájania"
+
+# tab
+#: src/resources/ui/gdu-disk-settings-dialog.blp:374
+msgid "Wr_ite Cache"
+msgstr "_Vyrovnávacia pamäť pre zápis"
+
+# GtkDialog title
+#: src/resources/ui/gdu-drive-header.blp:102 src/resources/ui/gdu-drive-view.blp:31
+msgid "Drive Information"
+msgstr "Informácie o jednotke"
+
+# GtkDialog title
+#: src/resources/ui/gdu-drive-header.blp:108
+msgid "Drive Options"
+msgstr "Voľby jednotky"
+
+#: src/resources/ui/gdu-drive-header.blp:118
+msgid "Format Disk…"
+msgstr "Formátovať disk…"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-drive-header.blp:119
+msgid "Create Disk Image…"
+msgstr "Vytvoriť obraz disku…"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-drive-header.blp:120
+msgid "Restore Disk Image…"
+msgstr "Obnoviť obraz disku…"
+
+#: src/resources/ui/gdu-drive-header.blp:124
+msgid "Benchmark Disk…"
+msgstr "Vyskúšať výkon disku…"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-drive-header.blp:125
+msgid "SMART Data & Self-Tests…"
+msgstr "Údaje SMART a samokontroly…"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-drive-header.blp:126
+msgid "Drive Settings…"
+msgstr "Nastavenia jednotky…"
+
+# tab
+#: src/resources/ui/gdu-drive-header.blp:130
+msgid "Standby"
+msgstr "Pohotovostný režim"
+
+#: src/resources/ui/gdu-drive-header.blp:131
+msgid "Wake Up"
+msgstr "Zobudiť"
+
+#: src/resources/ui/gdu-drive-header.blp:134
+#| msgid "_Attach"
+msgid "Detach"
+msgstr "Odpojiť"
+
+#: src/resources/ui/gdu-drive-header.blp:140
+msgid "Eject"
+msgstr "Vysunúť"
+
+# GtkLabel label
+#: src/resources/ui/gdu-drive-header.blp:145
+msgid "Power Off"
+msgstr "Vypnúť"
+
+#: src/resources/ui/gdu-drive-view.blp:11
+msgid "Space Allocation"
+msgstr "Rozdelenie priestoru"
+
+# GtkLabel label
+#: src/resources/ui/gdu-drive-view.blp:17
+msgid "Volumes"
+msgstr "Zväzky"
+
+# GtkLabel label
+#: src/resources/ui/gdu-drive-view.blp:42
+msgid "Model"
+msgstr "Model"
+
+# tooltip
+#: src/resources/ui/gdu-drive-view.blp:47 src/resources/ui/gdu-drive-view.blp:68
+msgid "Copy"
+msgstr "Skopíruje"
+
+# GtkLabel label
+#: src/resources/ui/gdu-drive-view.blp:63
+msgid "Serial"
+msgstr "Sériové číslo"
+
+# GtkLabel label
+#: src/resources/ui/gdu-drive-view.blp:84 src/resources/ui/gdu-format-disk-dialog.blp:77
+msgid "Partitioning"
+msgstr "Rozdelenie"
+
+# dialog title
+#: src/resources/ui/gdu-edit-filesystem-dialog.blp:5
+msgid "Edit Filesystem"
+msgstr "Úprava súborového systému"
+
+#: src/resources/ui/gdu-edit-filesystem-dialog.blp:35
+msgid "This filesystem will be automatically unmounted prior to any changes."
+msgstr "Súborový systém bude automaticky odpojený pred vykonaním akýchkoľvek zmien."
+
+# GtkLabel label
+#: src/resources/ui/gdu-edit-filesystem-dialog.blp:41
+msgid "Label"
+msgstr "Menovka"
+
+# GtkDialog title
+#: src/resources/ui/gdu-edit-partition-dialog.blp:5
+msgid "Edit Partition"
+msgstr "Úprava oddielu"
+
+#: src/resources/ui/gdu-edit-partition-dialog.blp:23 src/resources/ui/gdu-mount-options-dialog.blp:23
+msgid "_Done"
+msgstr "_Dokončiť"
+
+# GtkLabel label
+#: src/resources/ui/gdu-edit-partition-dialog.blp:37
+msgid "_Partition Type"
+msgstr "Ty_p oddielu"
+
+# GtkComboBox tooltip_markup
+#: src/resources/ui/gdu-edit-partition-dialog.blp:39
+msgid "The partition type represented as a 32-bit GUID"
+msgstr "Typ oddielu reprezentovaný ako 32 bitový GUID"
+
+# GtkEntry tooltip_markup
+#: src/resources/ui/gdu-edit-partition-dialog.blp:46
+msgid ""
+"The partition name (up to 36 unicode characters). This is useful if you want to refer to the device via a symlink in the <b>/dev/disk/"
+"by-partlabel</b> directory"
+msgstr ""
+"Názov oddielu (možných až 36 znakov unicode), ktorý je užitočný ak chcete odkázať na zariadenie pomocou symbolického odkazu v adresári "
+"<b>/dev/disk/by-partlabel</b>"
+
+#: src/resources/ui/gdu-edit-partition-dialog.blp:57
+msgid "Flags"
+msgstr "Príznaky"
+
+# GtkCheckButton label
+#: src/resources/ui/gdu-edit-partition-dialog.blp:60
+msgid "_Legacy BIOS Bootable"
+msgstr "_Zavádzací oddiel staršieho systému BIOS"
+
+# GtkCheckButton tooltip_markup
+#: src/resources/ui/gdu-edit-partition-dialog.blp:77
+msgid "This is equivalent to Master Boot Record “bootable” flag. It is normally only used for GPT partitions on MBR systems."
+msgstr "Toto je ekvivalent príznaku „zavádzací“ hlavného zavádzacieho záznamu. Zvyčajne sa používa iba pre GPT oddiely v systémoch MBR."
+
+# GtkCheckButton label
+#: src/resources/ui/gdu-edit-partition-dialog.blp:99
+msgid "_System Partition"
+msgstr "_Systémový oddiel"
+
+# GtkCheckButton tooltip_markup
+#: src/resources/ui/gdu-edit-partition-dialog.blp:116
+msgid ""
+"Used to indicate that the partition and its contents are required for the OS/Platform to function. Special care should be taken to not "
+"delete or overwrite the contents."
+msgstr ""
+"Používa sa na určenie toho, či je oddiel a jeho obsah potrebný pre funkčnosť operačného systému alebo platformy. Pri odstraňovaní "
+"alebo prepisovaní obsahu je potrebná mimoriadna opatrnosť."
+
+#: src/resources/ui/gdu-edit-partition-dialog.blp:138
+msgid "_Hide from Firmware"
+msgstr "Skryť z _firmvéru"
+
+#: src/resources/ui/gdu-edit-partition-dialog.blp:155
+msgid "Indicates that EFI firmware should ignore the content of the partition and not try to read from it"
+msgstr "Indikuje, že firmvér EFI by mal ignorovať obsah oddielu a nemal by sa pokúšať z neho čítať"
+
+# GtkDialog title
+#: src/resources/ui/gdu-encryption-options-dialog.blp:5
+msgid "Encryption Options"
+msgstr "Voľby šifrovania"
+
+#: src/resources/ui/gdu-encryption-options-dialog.blp:22
+msgid "Done"
+msgstr "Dokončiť"
+
+#: src/resources/ui/gdu-encryption-options-dialog.blp:36
+msgid ""
+"Only the passphrase referenced by the <i>/etc/crypttab</i> file will be changed. To change the on-disk passphrase, use <i>Change "
+"Passphrase…</i>"
+msgstr ""
+"Budú zmenené iba heslá, na ktoré odkazuje súbor <i>/etc/crypttab</i>. Keď chcete zmeniť heslo na disku, použite <i>Zmeniť heslo…</i>"
+
+# GtkLabel label
+#: src/resources/ui/gdu-encryption-options-dialog.blp:43
+msgid "Automatic Encryption Options"
+msgstr "Voľby automatického šifrovania"
+
+# GtkLabel label
+#: src/resources/ui/gdu-encryption-options-dialog.blp:52
+msgid "Name"
+msgstr "Názov"
+
+# GtkLabel label
+#: src/resources/ui/gdu-encryption-options-dialog.blp:57
+msgid "Passphrase"
+msgstr "Heslo"
+
+#: src/resources/ui/gdu-encryption-options-dialog.blp:66
+msgid "Unlock at System Start"
+msgstr "Odomknúť pri štarte systému"
+
+#: src/resources/ui/gdu-encryption-options-dialog.blp:71
+msgid "Require Additional Authorization"
+msgstr "Požadovať dodatočné overenie totožnosti"
+
+#  list store item
+#: src/resources/ui/gdu-encryption-options-dialog.blp:76
+msgid "Additional Options"
+msgstr "Dodatočné voľby"
+
+# GtkDialog title
+#: src/resources/ui/gdu-format-disk-dialog.blp:5 src/resources/ui/gdu-format-disk-dialog.blp:22
+msgid "Format Disk"
+msgstr "Formátovanie disku"
+
+#: src/resources/ui/gdu-format-disk-dialog.blp:80
+msgid "_GUID Partition Table (GPT)"
+msgstr "_Tabuľka oddielov GUID (GPT)"
+
+#  list store item
+#: src/resources/ui/gdu-format-disk-dialog.blp:81
+msgid "Compatible with UEFI and disks over 2 TB"
+msgstr "Kompatibilná s UEFI a diskami väčšími ako 2 TB"
+
+#: src/resources/ui/gdu-format-disk-dialog.blp:93
+msgid "_Master Boot Record (MBR)"
+msgstr "_Hlavný zavádzací záznam (MBR)"
+
+#: src/resources/ui/gdu-format-disk-dialog.blp:94
+msgid "Legacy option with wide hardware compatibility"
+msgstr "Stará voľba so širokou kompatibilitou hardvéru"
+
+#  list store item
+#: src/resources/ui/gdu-format-disk-dialog.blp:106
+msgid "_No Partitioning"
+msgstr "Bez rozdele_nia"
+
+#: src/resources/ui/gdu-format-disk-dialog.blp:107
+msgid "Disk will be empty"
+msgstr "Disk bude prázdny"
+
+#: src/resources/ui/gdu-image-mounter-window.blp:34
+msgid "Open in Files"
+msgstr "Otvoriť v aplikácii Súbory"
+
+#: src/resources/ui/gdu-image-mounter-window.blp:35
+msgid "Mount the image read-only"
+msgstr "Pripojenie obrazu disku iba na čítanie"
+
+# desktop file comment
+#: src/resources/ui/gdu-image-mounter-window.blp:50
+msgid "Unmount Disk Image"
+msgstr "Odpojiť obraz disku"
+
+#: src/resources/ui/gdu-image-mounter-window.blp:51
+msgid "Unmount the mounted image"
+msgstr "Odpojenie pripojeného obrazu"
+
+#: src/resources/ui/gdu-image-mounter-window.blp:64
+msgid "Edit Contents in Files"
+msgstr "Upraviť obsah v aplikácii Súbory"
+
+#: src/resources/ui/gdu-image-mounter-window.blp:65
+msgid "Mount the image and allow editing"
+msgstr "Pripojenie obrazu a umožnenie úprav"
+
+#: src/resources/ui/gdu-image-mounter-window.blp:79
+msgid "Write to Drive"
+msgstr "Zapísať na jednotku"
+
+#: src/resources/ui/gdu-image-mounter-window.blp:80
+msgid "Open in Disks to write the image to a drive"
+msgstr "Otvorenie v aplikácii Disky na zápis obrazu na jednotku"
+
+#: src/resources/ui/gdu-image-mounter-window.blp:92
+msgid "Inspect in Disks"
+msgstr "Preskúmať v aplikácii Disky"
+
+#: src/resources/ui/gdu-image-mounter-window.blp:93
+msgid "Mount the image and open in Disks"
+msgstr "Pripojenie obrazu a otvorenie v aplikácii Disky"
+
+# GtkDialog title
+#: src/resources/ui/gdu-mount-options-dialog.blp:5
+msgid "Mount Options"
+msgstr "Voľby pripojenia"
+
+#: src/resources/ui/gdu-mount-options-dialog.blp:37
+msgid "The system may not work correctly if this entry is modified or removed"
+msgstr "Ak bude tento záznam zmenený alebo odstránený, systém nemusí správne fungovať"
+
+# GtkLabel label
+#: src/resources/ui/gdu-mount-options-dialog.blp:44
+msgid "_Automatic Mount Options"
+msgstr "_Automatické voľby pripojenia"
+
+#: src/resources/ui/gdu-mount-options-dialog.blp:51
+msgid "General"
+msgstr "Všeobecné"
+
+# GtkCheckButton label
+#: src/resources/ui/gdu-mount-options-dialog.blp:55
+msgid "_Mount at Startup"
+msgstr "_Pripojiť po spustení"
+
+#: src/resources/ui/gdu-mount-options-dialog.blp:61
+msgid "_Show in Files"
+msgstr "Zobraziť v aplikácii _Súbory"
+
+# GtkCheckButton label
+#: src/resources/ui/gdu-mount-options-dialog.blp:67
+msgid "_Require Authorization"
+msgstr "P_ožadovať overenie totožnosti"
+
+#: src/resources/ui/gdu-mount-options-dialog.blp:74
+msgid "Appearance"
+msgstr "Vzhľad"
+
+# GtkLabel label
+#: src/resources/ui/gdu-mount-options-dialog.blp:78
+msgid "D_isplay Name"
+msgstr "Zobraz_ovaný názov"
+
+#: src/resources/ui/gdu-mount-options-dialog.blp:84
+msgid "C_olor Icon"
+msgstr "_Farba ikony"
+
+# GtkLabel label
+#: src/resources/ui/gdu-mount-options-dialog.blp:90
+msgid "S_ymbolic Icon"
+msgstr "S_ymbolická ikona"
+
+# GtkDialog title
+#: src/resources/ui/gdu-mount-options-dialog.blp:97
+msgid "Technical Options"
+msgstr "Technické voľby"
+
+#: src/resources/ui/gdu-mount-options-dialog.blp:101
+msgid "_fstab Options"
+msgstr "Voľby tabuľky _fstab"
+
+# GtkLabel label
+#: src/resources/ui/gdu-mount-options-dialog.blp:111
+msgid "Mount _Point"
+msgstr "Prípojný _bod"
+
+# GtkLabel label
+#: src/resources/ui/gdu-mount-options-dialog.blp:121
+msgid "Filesystem _Type"
+msgstr "_Typ súborového systému"
+
+# GtkLabel label
+#: src/resources/ui/gdu-mount-options-dialog.blp:135
+msgid "Ide_ntify As"
+msgstr "I_dentifikovať ako"
+
+#: src/resources/ui/gdu-mount-options-dialog.blp:145
+msgid "R_estore Default Settings"
+msgstr "O_bnoviť predvolené nastavenia"
+
+# GtkLabel label
+#: src/resources/ui/gdu-new-disk-image-dialog.blp:63
+msgid "_Size"
+msgstr "Veľ_kosť"
+
+# dialog title
+#: src/resources/ui/gdu-resize-volume-dialog.blp:5
+msgid "Resize Volume"
+msgstr "Zmena veľkosti zväzku"
+
+# button
+#: src/resources/ui/gdu-resize-volume-dialog.blp:22
+msgid "_Resize"
+msgstr "_Zmeniť veľkosť"
+
+#: src/resources/ui/gdu-resize-volume-dialog.blp:36
+msgid "Resizing a filesystem can result in data loss. It is recommended to backup any data before continuing."
+msgstr "Zmena veľkosti súborového systému môže spôsobiť stratu údajov. Pred pokračovaním sa odporúča zálohovať všetky údaje."
+
+#: src/resources/ui/gdu-resize-volume-dialog.blp:53
+msgid "Available Space"
+msgstr "Dostupný priestor"
+
+# GtkLabel label
+#: src/resources/ui/gdu-resize-volume-dialog.blp:79
+msgid "_New Size"
+msgstr "_Nová veľkosť"
+
+#: src/resources/ui/gdu-resize-volume-dialog.blp:85
+msgid "_Free After Resize"
+msgstr "_Voľné po zmene veľkosti"
+
+#: src/resources/ui/gdu-resize-volume-dialog.blp:98
+msgid "_Units"
+msgstr "_Jednotky"
+
+# button
+#: src/resources/ui/gdu-restore-disk-image-dialog.blp:23
+msgid "_Restore…"
+msgstr "_Obnoviť…"
+
+# GtkLabel label
+#: src/resources/ui/gdu-restore-disk-image-dialog.blp:44
+msgid "Image"
+msgstr "Obraz"
+
+# tooltip
+#: src/resources/ui/gdu-restore-disk-image-dialog.blp:53
+msgid "Select Image"
+msgstr "Vyberie obraz"
+
+# GtkLabel label
+#: src/resources/ui/gdu-restore-disk-image-dialog.blp:65
+msgid "Image Size"
+msgstr "Veľkosť obrazu"
+
+# GtkLabel label
+#: src/resources/ui/gdu-restore-disk-image-dialog.blp:74
+msgid "Destination"
+msgstr "Cieľ"
+
+#: src/resources/ui/gdu-take-ownership-dialog.blp:5
+msgid "Take Ownership?"
+msgstr "Prevziať vlastníctvo?"
+
+# GtkComboBoxText item
+#: src/resources/ui/gdu-take-ownership-dialog.blp:11
+msgid "_Recursive Mode"
+msgstr "_Rekurzívny režim"
+
+#: src/resources/ui/gdu-take-ownership-dialog.blp:37
+msgid "_Take Ownership"
+msgstr "_Prevziať vlastníctvo"
+
+#: src/resources/ui/gdu-take-ownership-dialog.blp:51
+msgid "Recursive mode changes the ownership of subdirectories and files. This can cause problems if files are owned by other users."
+msgstr "Rekurzívny režim zmení vlastníctvo podadresárov a súborov. To môže spôsobiť problémy, ak sú súbory vlastnené inými používateľmi."
+
+# dialog title
+#: src/resources/ui/gdu-unlock-dialog.blp:5
+msgid "Unlock Volume"
+msgstr "Odomknutie zväzku"
+
+# GtkButton label
+#: src/resources/ui/gdu-unlock-dialog.blp:22
+msgid "_Unlock"
+msgstr "Odo_mknúť"
+
+#: src/resources/ui/gdu-unlock-dialog.blp:37
+msgid "The encryption passphrase was retrieved from the keyring"
+msgstr "Heslo pre šifrovanie bolo získané zo zväzku kľúčov"
+
+#: src/resources/ui/gdu-unlock-dialog.blp:41
+msgid "This volume might be a VeraCrypt volume as it contains random data."
+msgstr "Tento zväzok môže byť zväzkom VeraCrypt, pretože obsahuje náhodné údaje."
+
+#: src/resources/ui/gdu-unlock-dialog.blp:46
+msgid "Security Credentials"
+msgstr "Bezpečnostné poverenia"
+
+#: src/resources/ui/gdu-unlock-dialog.blp:61
+msgid "Keyfiles"
+msgstr "Kľúčové súbory"
+
+# tooltip
+#: src/resources/ui/gdu-unlock-dialog.blp:67
+msgid "Select Keyfiles"
+msgstr "Vyberie kľúčové súbory"
+
+#: src/resources/ui/gdu-unlock-dialog.blp:81
+msgid "Volume Configuration"
+msgstr "Konfigurácia zväzku"
+
+#: src/resources/ui/gdu-unlock-dialog.blp:85
+msgid "Hidden"
+msgstr "Skrytý"
+
+# tooltip
+#: src/resources/ui/gdu-unlock-dialog.blp:100
+msgid "Instead of unlocking this volume, attempt to unlock a secondary volume hidden inside."
+msgstr "Pokúsi sa odomknúť vedľajší skrytý zväzok vo vnútri, namiesto odomknutia tohoto zväzku."
+
+#: src/resources/ui/gdu-unlock-dialog.blp:124
+msgid "Windows System"
+msgstr "Systém Windows"
+
+# tooltip
+#: src/resources/ui/gdu-unlock-dialog.blp:139
+msgid "Unlock an encrypted Windows system partition or drive."
+msgstr "Odomkne zašifrovaný oddiel alebo jednotku systému Windows."
+
+#: src/resources/ui/gdu-window.blp:46
+msgid "Main Menu"
+msgstr "Hlavná ponuka"
+
+# tooltip
+#: src/resources/ui/gdu-window.blp:79
+msgid "Show Sidebar"
+msgstr "Zobrazí bočný panel"
+
+#: src/resources/ui/gdu-window.blp:88
+msgid "No Device Selected"
+msgstr "Nie je vybrané žiadne zariadenie"
+
+# GtkMenuItem label
+#: src/resources/ui/gdu-window.blp:105
+msgid "_New Disk Image…"
+msgstr "_Nový obraz disku…"
+
+#: src/resources/ui/gdu-window.blp:106
+msgid "_Attach Disk Image…"
+msgstr "Pričleniť o_braz disku…"
+
+#: src/resources/ui/gdu-window.blp:110
+msgid "_Keyboard Shortcuts"
+msgstr "Klávesové _skratky"
+
+#: src/resources/ui/gdu-window.blp:111
+msgid "_Help"
+msgstr "_Pomocník"
+
+#: src/resources/ui/gdu-window.blp:112
+msgid "_About Disks"
+msgstr "O aplikácii Disky"
+
+#: src/resources/ui/shortcuts-dialog.blp:6
+msgctxt "shortcuts dialog"
+msgid "General"
+msgstr "Všeobecné"
+
+#: src/resources/ui/shortcuts-dialog.blp:9
+msgctxt "shortcuts dialog"
+msgid "Help"
+msgstr "Pomocník"
+
+#: src/resources/ui/shortcuts-dialog.blp:14
+msgctxt "shortcuts dialog"
+msgid "Open the application menu"
+msgstr "Otvorenie ponuky aplikácie"
+
+#: src/resources/ui/shortcuts-dialog.blp:19
+msgctxt "shortcuts dialog"
+msgid "Keyboard shortcuts"
+msgstr "Klávesové skratky"
+
+#: src/resources/ui/shortcuts-dialog.blp:24
+msgctxt "shortcuts dialog"
+msgid "Quit"
+msgstr "Ukončenie"
+
+# dektop entry name
+#: src/resources/ui/shortcuts-dialog.blp:30
+msgctxt "shortcuts dialog"
+msgid "Disks"
+msgstr "Disky"
+
+# GtkDialog title
+#: src/resources/ui/shortcuts-dialog.blp:33
+msgctxt "shortcuts dialog"
+msgid "Create a new empty disk image"
+msgstr "Vytvorenie nového prázdneho obrazu disku"
+
+#: src/resources/ui/shortcuts-dialog.blp:38
+msgctxt "shortcuts dialog"
+msgid "Attach an existing disk image"
+msgstr "Pričlenenie existujúceho obrazu disku"
+
+#: src/resources/ui/shortcuts-dialog.blp:43
+msgctxt "shortcuts dialog"
+msgid "Unselect current disk"
+msgstr "Zrušenie výberu aktuálneho disku"
+
+#: src/resources/ui/shortcuts-dialog.blp:49
+msgctxt "shortcuts dialog"
+msgid "Drive"
+msgstr "Jednotka"
+
+#: src/resources/ui/shortcuts-dialog.blp:52
+msgctxt "shortcuts dialog"
+msgid "Open the drive menu"
+msgstr "Otvorenie ponuky jednotky"
+
+# cmd desc
+#: src/resources/ui/shortcuts-dialog.blp:57
+msgctxt "shortcuts dialog"
+msgid "Format the drive"
+msgstr "Formátovanie jednotky"
+
+# cmd desc
+#: src/resources/ui/shortcuts-dialog.blp:62
+msgctxt "shortcuts dialog"
+msgid "Restore an image to the disk"
+msgstr "Obnovenie obrazu na disk"
+
+#: src/resources/ui/shortcuts-dialog.blp:67
+msgctxt "shortcuts dialog"
+msgid "SMART data"
+msgstr "Údaje SMART"
+
+# GtkDialog title
+#: src/resources/ui/shortcuts-dialog.blp:72
+msgctxt "shortcuts dialog"
+msgid "Drive settings"
+msgstr "Nastavenia jednotky"
+
+# GtkLabel label
+#: src/resources/ui/shortcuts-dialog.blp:78
+msgctxt "shortcuts dialog"
+msgid "Partition"
+msgstr "Oddiel"
+
+#: src/resources/ui/shortcuts-dialog.blp:81
+msgctxt "shortcuts dialog"
+msgid "Open the volume menu"
+msgstr "Otvorenie ponuky zväzku"
+
+# cmd desc
+#: src/resources/ui/shortcuts-dialog.blp:86
+msgctxt "shortcuts dialog"
+msgid "Format the selected volume"
+msgstr "Naformátovanie vybraného zväzku"
+
+#~ msgid "Compressed image files are not mountable"
+#~ msgstr "Komprimované súbory obrazov nie je možné pripojiť"
+
+#~ msgid "Open the mounted image"
+#~ msgstr "Otvoriť pripojený obraz"
+
+#~ msgid "Already mounted read-only"
+#~ msgstr "Už pripojený na čítanie"
+
+#~ msgid "Already mounted"
+#~ msgstr "Už pripojený"
+
+#~ msgid "Failed to mount file"
+#~ msgstr "Zlyhalo pripojenie súboru"
+
+#~ msgid "Stop running jobs?"
+#~ msgstr "Zastaviť spustené úlohy?"
+
+#~ msgid "Closing now stops the running jobs and leads to a corrupt result."
+#~ msgstr "Zatvorením sa zastavia spustené úlohy, čo bude viesť k chybnému výsledku."
+
+#~ msgid "Stop"
+#~ msgstr "Zastaviť"
+
+#~ msgid "{} when decompressed"
+#~ msgstr "{} po rozbalení"
+
+#~ msgid "Set up _read-only loop device"
+#~ msgstr "Nastaviť zariadenie slučky _iba na čítanie"
 
 # window title, program name
 #~ msgid "Disk Image Writer"
@@ -3383,9 +3634,6 @@ msgstr "Preskúmať"
 
 #~ msgid "Write Disk Images to Devices"
 #~ msgstr "Zapisuje obrazy diskov na zariadenia"
-
-#~ msgid "An error occurred"
-#~ msgstr "Nastala chyba"
 
 # cmd desc
 #~ msgid "Allow writing to the image"
@@ -3684,19 +3932,8 @@ msgstr "Preskúmať"
 #~ msgid "Extended Partition"
 #~ msgstr "Rozšírený oddiel"
 
-#~ msgid "Error deleting loop device"
-#~ msgstr "Chyba pri odstraňovaní zariadenia slučky"
-
-#~ msgid "_Attach"
-#~ msgstr "_Pričleniť"
-
 #~ msgid "If checked, the loop device will be read-only. This is useful if you don’t want the underlying file to be modified"
 #~ msgstr "Ak je zaškrtnuté, zariadenie slučky bude iba na čítanie. Toto je užitočné, ak nechceme aby sa zmenil podkladový súbor"
-
-# GtkCheckButton label
-#, c-format
-#~ msgid "%s (Read-Only)"
-#~ msgstr "%s (Iba na čítanie)"
 
 #  PM: Zostáva %s
 #, c-format
@@ -3780,9 +4017,6 @@ msgstr "Preskúmať"
 
 #~ msgid "Are you sure you want to delete the partition?"
 #~ msgstr "Naozaj chcete odstrániť oddiel?"
-
-#~ msgid "Error ejecting media"
-#~ msgstr "Chyba pri vysúvaní nosiča"
 
 #~ msgid "Error starting swap"
 #~ msgstr "Chyba pri spúšťaní odkladacieho priestoru"
@@ -4241,9 +4475,6 @@ msgstr "Preskúmať"
 #~ msgid "Disks"
 #~ msgstr "Disky"
 
-#~ msgid "Close"
-#~ msgstr "Zavrieť"
-
 # dialog title
 #~ msgid "Confirm Taking Ownership"
 #~ msgstr "Potvrdenie prevzatia vlastníctva"
@@ -4464,9 +4695,6 @@ msgstr "Preskúmať"
 
 #~ msgid "Error erasing device %s"
 #~ msgstr "Chyba pri mazaní zariadenia %s"
-
-#~ msgid "Are you sure you want to erase the disks?"
-#~ msgstr "Naozaj chcete zmazať disky?"
 
 #~ msgid "All data on the selected disks will be lost but may still be recoverable by data recovery services"
 #~ msgstr "Všetky údaje na vybraných diskoch budú stratené, ale môžu byť stále obnovené pomocou služieb na obnovu údajov"
